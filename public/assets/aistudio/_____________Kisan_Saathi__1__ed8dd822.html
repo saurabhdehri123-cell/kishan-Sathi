@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>किसान साथी · Kisan Saathi</title>
+<meta name="theme-color" content="#059669">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%2310b981'/%3E%3Cstop%20offset='1'%20stop-color='%23064e3b'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='ksSun'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fde68a'/%3E%3Cstop%20offset='1'%20stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='ksLeaf'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff'/%3E%3Cstop%20offset='1'%20stop-color='%23d1fae5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='url%28%23b%29'/%3E%3Ccircle%20cx='19'%20cy='15'%20r='5.5'%20fill='url%28%23ksSun%29'/%3E%3Cpath%20d='M32%2053V33'%20fill='none'%20stroke='%23fff'%20stroke-width='3.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M32%2042C19%2042%2012%2035%2012%2026c11%200%2020%205%2020%2016Z'%20fill='url%28%23ksLeaf%29'/%3E%3Cpath%20d='M32%2034c0-11%207-18%2019-19%201%2012-6%2019-19%2019Z'%20fill='url%28%23ksLeaf%29'/%3E%3Cpath%20d='M17%2053.5c9-3.5%2021-3.5%2030%200'%20fill='none'%20stroke='%23fff'%20stroke-opacity='.55'%20stroke-width='3'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#eaf3ee;--ink:#052e22;--mut:rgba(5,46,34,.66);--g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.2);--gb:rgba(255,255,255,.75);--hi:rgba(255,255,255,.9);--sh:rgba(6,78,59,.22);--in:rgba(255,255,255,.7);--acc:#059669;--acc2:#047857;--amb:#d97706;--ambbg:rgba(245,158,11,.16);--ease:cubic-bezier(.22,1,.36,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04120d;--ink:#e6fff4;--mut:rgba(230,255,244,.62);--g1:rgba(255,255,255,.1);--g2:rgba(255,255,255,.03);--gb:rgba(255,255,255,.16);--hi:rgba(255,255,255,.28);--sh:rgba(0,0,0,.6);--in:rgba(255,255,255,.07);--acc:#34d399;--acc2:#10b981;--amb:#fbbf24;--ambbg:rgba(251,191,36,.14);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#04120d;--ink:#e6fff4;--mut:rgba(230,255,244,.62);--g1:rgba(255,255,255,.1);--g2:rgba(255,255,255,.03);--gb:rgba(255,255,255,.16);--hi:rgba(255,255,255,.28);--sh:rgba(0,0,0,.6);--in:rgba(255,255,255,.07);--acc:#34d399;--acc2:#10b981;--amb:#fbbf24;--ambbg:rgba(251,191,36,.14);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .5s}
+h1,h2,h3,.d{font-family:'Space Grotesk','Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;will-change:transform;animation:drift 22s ease-in-out infinite alternate}
+.o1{width:460px;height:460px;background:#10b981;opacity:.4;top:-120px;left:-100px}
+.o2{width:520px;height:520px;background:#f59e0b;opacity:.28;top:30%;right:-160px;animation-delay:-6s}
+.o3{width:440px;height:440px;background:#0d9488;opacity:.32;bottom:-140px;left:25%;animation-delay:-11s}
+@keyframes drift{to{transform:translate3d(50px,60px,0) scale(1.1)}}
+.glass{position:relative;isolation:isolate;background:linear-gradient(135deg,var(--g1),var(--g2));backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--gb);border-radius:26px;box-shadow:inset 0 1.5px 0 var(--hi),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(255,255,255,.07),0 24px 44px -24px var(--sh)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.34),transparent 60%);opacity:0;transition:opacity .35s}
+.glass:hover::before{opacity:1}
+.lift{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}.lift:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.012)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:16px;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#10b981,#047857);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 12px 24px -10px rgba(5,150,105,.7);transition:transform .35s var(--ease),filter .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{background:rgba(120,120,120,.35);box-shadow:none;cursor:not-allowed;color:var(--mut)}
+.btn.ghost{background:var(--in);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi);border:1px solid var(--gb)}
+.btn.sm{padding:8px 12px;font-size:12px;border-radius:12px}
+.btn.danger{background:linear-gradient(135deg,#f87171,#dc2626)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;padding:10px 0}
+.nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:24px}
+.brand{display:flex;gap:12px;align-items:center;cursor:pointer}
+.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#10b981,#064e3b);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5)}
+.brand b{font-size:22px;font-family:'Space Grotesk'}.brand b i{font-style:normal;color:var(--acc)}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--ambbg);color:var(--amb);margin-left:8px}
+.tabs{position:relative;display:flex;padding:5px;border-radius:18px;background:var(--in);border:1px solid var(--gb);max-width:100%;overflow-x:auto}
+.pill{position:absolute;top:5px;bottom:5px;left:0;border-radius:14px;background:linear-gradient(135deg,#10b981,#047857);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 8px 18px -8px rgba(5,150,105,.8);transition:transform .55s var(--ease),width .55s var(--ease)}
+.tab{position:relative;z-index:1;display:flex;gap:8px;align-items:center;padding:9px 16px;border-radius:14px;font-weight:700;font-size:13px;white-space:nowrap;color:var(--mut);transition:color .3s}
+.tab.on{color:#fff}.cnt{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.25)}
+.ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--in);border:1px solid var(--gb)}
+main{padding:14px 0 50px}section{display:none}section.on{display:block;animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(16px) scale(.99)}}
+.hero{padding:34px;display:grid;gap:26px;grid-template-columns:1.3fr 1fr;align-items:center;margin-bottom:22px}
+.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:12px 0}
+.grad{background:linear-gradient(90deg,var(--acc),var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--in);border:1px solid var(--gb)}
+.dot{width:8px;height:8px;border-radius:50%;background:#10b981;animation:ping 1.6s infinite}@keyframes ping{50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}}
+.stat{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:10px;border-radius:20px;animation:fl 6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}.stat:nth-child(2){animation-delay:.8s}.stat:nth-child(3){animation-delay:1.6s}
+@keyframes fl{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+.stat b{font-size:15px;display:block}.stat small,.mut{color:var(--mut);font-size:12px;font-weight:600}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px;margin-bottom:22px;border-radius:22px}
+.inp{width:100%;padding:11px 14px;border-radius:14px;background:var(--in);border:1px solid var(--gb);outline:none;font-weight:700;font-size:14px;transition:box-shadow .2s}
+.inp:focus{box-shadow:0 0 0 2px var(--acc)}select.inp option{color:#052e22}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.gp{padding:8px 15px;border-radius:12px;font-size:12px;font-weight:800;background:var(--in);border:1px solid var(--gb);white-space:nowrap;transition:.3s}.gp.on{background:linear-gradient(135deg,#10b981,#047857);color:#fff}
+.card{padding:20px;display:flex;flex-direction:column;gap:14px;animation:vin .5s var(--ease) backwards}
+.badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;background:var(--in);border:1px solid var(--gb)}
+.badge.amb{background:var(--ambbg);color:var(--amb)}.badge.grn{background:rgba(16,185,129,.18);color:var(--acc)}
+.box{padding:14px;border-radius:18px;background:var(--in);border:1px solid var(--gb);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-size:26px;font-weight:700;color:var(--acc)}.old{text-decoration:line-through;color:var(--mut);font-size:12px}
+.lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}.three{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.split{display:grid;gap:22px;grid-template-columns:1fr 1fr;align-items:start}
+.payout{margin:16px 0;padding:16px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d1fae5;background:linear-gradient(135deg,rgba(6,78,59,.92),rgba(4,120,87,.8));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3)}
+.payout b{font-size:26px;color:#fcd34d}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px;font-weight:600}.row.t{border-top:1px solid var(--gb);margin-top:6px;padding-top:10px;font-weight:800}
+.sbar{height:14px;border-radius:99px;background:var(--in);display:flex;gap:2px;padding:2px;overflow:hidden}.sbar i{display:block;height:100%;border-radius:99px;transition:width .6s var(--ease)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;font-weight:700;color:var(--mut);margin-top:8px}.leg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,20,14,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-y:auto}.modal.on{display:flex;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+.mbox{width:100%;max-width:760px;padding:26px;margin:auto;animation:pop .5s var(--ease);background:linear-gradient(135deg,var(--g1),var(--g2)),var(--bg)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.95)}}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--in);border:1px solid var(--gb)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:linear-gradient(135deg,#fff,#a7f3d0);border:2px solid var(--acc);box-shadow:0 4px 12px rgba(5,150,105,.5)}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--in)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#a7f3d0;border:2px solid var(--acc)}
+#toasts{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;flex-direction:column;gap:10px;max-width:340px}
+.toast{padding:12px 16px;border-radius:16px;font-size:13px;font-weight:700;animation:pop .5s var(--ease)}
+.ok{width:68px;height:68px;margin:0 auto;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#10b981,#047857);animation:pop .6s var(--ease)}
+.empty{text-align:center;padding:48px 20px;max-width:440px;margin:0 auto}
+@media(max-width:820px){.hero,.split,.two,.three{grid-template-columns:1fr}.hero{padding:22px}.tag{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.stat:nth-child(4){animation-delay:2.4s}.logo{animation:fl 5s ease-in-out infinite}
+.ticker{overflow:hidden;padding:10px 0;margin:6px 0 18px;border-radius:18px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:10px;width:max-content;animation:tk 50s linear infinite}.ticker:hover .track{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk{display:flex;gap:8px;align-items:center;padding:6px 14px;border-radius:99px;background:var(--in);border:1px solid var(--gb);font-size:12px;font-weight:700;white-space:nowrap}
+.up{color:var(--acc)}.dn{color:#ef4444}
+.fe{position:fixed;z-index:-1;pointer-events:none;opacity:.55;filter:drop-shadow(0 14px 20px var(--sh));will-change:translate,rotate;animation:feY var(--t,10s) ease-in-out infinite alternate,feX calc(var(--t,10s)*1.37) ease-in-out infinite alternate,feR calc(var(--t,10s)*1.15) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes feY{from{translate:0 0}to{translate:0 -52px}}@keyframes feX{from{translate:0 0}to{translate:30px 0}}@keyframes feR{from{rotate:-9deg}to{rotate:11deg}}
+@keyframes pulse{50%{opacity:.45}}
+.orbai{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:conic-gradient(#10b981,#f59e0b,#0d9488,#10b981);box-shadow:0 0 24px rgba(16,185,129,.6);animation:fl 3s ease-in-out infinite}
+.trk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 2px}.st{text-align:center;font-size:11px;font-weight:700;color:var(--mut)}
+.st i{display:block;height:6px;border-radius:99px;background:var(--in);border:1px solid var(--gb);margin-bottom:6px}
+.st.fin i{background:linear-gradient(90deg,#10b981,#34d399)}.st.cur i{background:linear-gradient(90deg,#f59e0b,#fcd34d);box-shadow:0 0 14px rgba(245,158,11,.7);animation:pulse 1.4s ease-in-out infinite}.st.fin,.st.cur{color:var(--ink)}
+.ic.rec{color:#ef4444;animation:pulse 1s infinite}
+.fab{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:var(--acc);animation:fl 4s ease-in-out infinite}
+.sa{position:fixed;left:18px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:70;width:min(340px,calc(100vw - 36px));padding:18px;display:none;background:linear-gradient(135deg,var(--g1),var(--g2)),var(--bg)}.sa.on{display:block;animation:pop .5s var(--ease)}
+.lf{height:220px;border-radius:18px;background:var(--in) center/cover no-repeat;display:grid;place-items:center;position:relative;overflow:hidden;color:var(--mut);font-weight:700}
+.lf.scan::after{content:"";position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,#34d399,transparent);box-shadow:0 0 24px #34d399;animation:scn 1.3s ease-in-out infinite alternate}
+@keyframes scn{from{top:0}to{top:calc(100% - 4px)}}
+.tips{margin:8px 0 0 18px;font-size:13px;line-height:1.7;font-weight:600}
+
+/* Authentication interface */
+.auth-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,rgba(16,185,129,.28),transparent 35%),radial-gradient(circle at 85% 80%,rgba(245,158,11,.2),transparent 35%),rgba(3,25,17,.88);backdrop-filter:blur(18px);overflow-y:auto}
+.auth-screen.hidden{display:none}
+.auth-card{width:min(100%,460px);padding:30px;background:linear-gradient(135deg,var(--g1),var(--g2)),var(--bg);border:1px solid var(--gb);border-radius:28px;box-shadow:0 28px 80px rgba(0,0,0,.32);animation:rise 1.1s var(--ease) 2.15s backwards}
+.auth-brand{text-align:center;margin-bottom:22px}.auth-brand .logo{margin:0 auto 12px;width:58px;height:58px}
+.auth-brand h2{font-size:27px}.auth-brand p{margin-top:5px}
+.auth-switch{display:flex;padding:5px;border-radius:14px;background:var(--in);border:1px solid var(--gb);margin:20px 0}
+.auth-switch button{flex:1;padding:11px;border-radius:10px;font-weight:800;color:var(--mut)}
+.auth-switch button.active{background:linear-gradient(135deg,#10b981,#047857);color:#fff}
+.auth-form{display:grid;gap:13px}.auth-form .inp{padding:13px 14px}
+.auth-note{font-size:11px;line-height:1.5;color:var(--mut);text-align:center;margin-top:14px}
+.auth-error{display:none;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.12);color:#dc2626;font-size:12px;font-weight:700}
+.user-chip{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:14px;background:var(--in);border:1px solid var(--gb);font-size:12px;font-weight:800}
+.user-avatar{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#10b981,#047857)}
+@media(max-width:520px){.auth-card{padding:22px}.auth-brand h2{font-size:23px}}
+
+
+/* Brand mark */
+.logo{overflow:visible}
+.logo .mk{width:64%;height:64%;display:block;filter:drop-shadow(0 2px 3px rgba(2,44,34,.4))}
+.fab .logo{width:44px;height:44px;border-radius:50%;animation:none}
+.sa-head{display:flex;align-items:center;gap:10px}
+.sa-head .logo{width:32px;height:32px;border-radius:11px;animation:none}
+.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.foot-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:22px}
+.foot-in .logo{width:38px;height:38px;border-radius:13px;animation:none}
+.foot-in b{font-size:17px}.foot-in b span{color:var(--acc)}
+.foot-note{margin-left:auto;max-width:340px;text-align:right}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.96)}}
+@media(max-width:820px){.foot-note{margin-left:0;text-align:left;max-width:none}}
+
+/* Opening splash */
+#splash{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 28% 22%,rgba(16,185,129,.3),transparent 46%),radial-gradient(circle at 78% 82%,rgba(245,158,11,.22),transparent 46%),var(--bg);
+  transition:opacity 1s var(--ease),visibility 0s linear 1s}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform 1.1s var(--ease)}
+#splash.out .sp-in{transform:scale(1.07)}
+.sp-tile{position:relative;width:104px;height:104px;border-radius:32px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#10b981,#064e3b);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 34px 60px -22px rgba(5,150,105,.75);
+  animation:sp-tile 1s var(--ease) .1s backwards}
+.sp-tile::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(16,185,129,.55);opacity:0;
+  animation:sp-ring 1.7s var(--ease) .95s both}
+.sp-mark{width:66%;height:66%;display:block;overflow:visible;filter:drop-shadow(0 3px 5px rgba(2,44,34,.4))}
+.sp-stem,.sp-soil{stroke-dasharray:1 2}
+.sp-soil{animation:sp-draw .6s var(--ease) .4s backwards}
+.sp-stem{animation:sp-draw .7s var(--ease) .65s backwards}
+.sp-leaf{transform-box:fill-box;animation:sp-leaf .8s var(--ease) backwards}
+.sp-l{transform-origin:100% 100%;--r:-20deg;animation-delay:1.05s}
+.sp-r{transform-origin:0 100%;--r:20deg;animation-delay:1.2s}
+.sp-sun{transform-box:fill-box;transform-origin:50% 50%;animation:sp-sun .9s var(--ease) 1.4s backwards}
+.sp-word{font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;font-weight:700;font-size:36px;letter-spacing:-.01em;color:var(--ink);animation:sp-up .95s var(--ease) 1.55s backwards}
+.sp-word span{color:var(--acc)}
+.sp-hi{font-family:'Noto Sans Devanagari',sans-serif;font-weight:500;font-size:18px;color:var(--mut);margin-top:-8px;animation:sp-up .95s var(--ease) 1.7s backwards}
+@keyframes sp-tile{from{opacity:0;transform:scale(.7) translateY(12px)}}
+@keyframes sp-ring{0%{opacity:0;transform:scale(1)}25%{opacity:.7}100%{opacity:0;transform:scale(1.75)}}
+@keyframes sp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sp-leaf{from{opacity:0;transform:scale(0) rotate(var(--r,0deg))}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes sp-sun{from{opacity:0;transform:translateY(14px) scale(.3)}}
+@keyframes sp-up{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+
+.ks-qrbox{position:relative;margin:auto;background:#fff;padding:12px;border-radius:16px;overflow:hidden}
+.ks-laser{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#10b981,transparent);box-shadow:0 0 12px #10b981;animation:ksLaser 2s ease-in-out infinite alternate}
+@keyframes ksLaser{from{top:6%}to{top:94%}}
+.ks-spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:ksSpin .8s linear infinite;vertical-align:-2px}
+@keyframes ksSpin{to{transform:rotate(360deg)}}
+.ks-check circle,.ks-check path{stroke-dasharray:160;stroke-dashoffset:160;animation:ksDraw .8s ease forwards}
+.ks-check path{animation-delay:.3s}
+@keyframes ksDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ks-laser,.ks-spin,.ks-check circle,.ks-check path{animation:none;stroke-dashoffset:0}}
+
+</style>
+<script>try{var __t=localStorage.getItem("kisansaathi_theme");if(__t)document.documentElement.dataset.theme=__t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="ksSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<linearGradient id="ksLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d1fae5"/></linearGradient>
+<symbol id="ks-mark" viewBox="0 0 64 64"><circle cx="19" cy="15" r="5.5" fill="url(#ksSun)"/><path d="M32 53V33" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M32 42C19 42 12 35 12 26c11 0 20 5 20 16Z" fill="url(#ksLeaf)"/><path d="M32 34c0-11 7-18 19-19 1 12-6 19-19 19Z" fill="url(#ksLeaf)"/><path d="M17 53.5c9-3.5 21-3.5 30 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></symbol></defs></svg>
+
+<div id="splash" aria-hidden="true"><div class="sp-in">
+  <div class="sp-tile"><svg class="sp-mark" viewBox="0 0 64 64">
+    <path class="sp-soil" pathLength="1" d="M17 53.5c9-3.5 21-3.5 30 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path class="sp-stem" pathLength="1" d="M32 53V33" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+    <path class="sp-leaf sp-l" d="M32 42C19 42 12 35 12 26c11 0 20 5 20 16Z" fill="url(#ksLeaf)"/>
+    <path class="sp-leaf sp-r" d="M32 34c0-11 7-18 19-19 1 12-6 19-19 19Z" fill="url(#ksLeaf)"/>
+    <circle class="sp-sun" cx="19" cy="15" r="5.5" fill="url(#ksSun)"/>
+  </svg></div>
+  <div class="sp-word">Kisan<span>Saathi</span></div>
+  <div class="sp-hi">किसान साथी</div>
+</div></div>
+<script>
+(function(){var s=document.getElementById('splash');if(!s)return;
+var done=false,t0=Date.now(),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hide(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},1300)}
+function arm(){setTimeout(hide,Math.max(0,(rm?300:2700)-(Date.now()-t0)))}
+requestAnimationFrame(function(){t0=Date.now()});
+if(document.readyState==='complete')arm();else window.addEventListener('load',arm);
+setTimeout(hide,6000);s.addEventListener('click',hide);
+})();
+
+</script>
+
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card glass">
+    <div class="auth-brand">
+      <div class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#ks-mark"/></svg></div>
+      <h2>Kisan<span class="grad">Saathi</span></h2>
+      <p class="mut">किसान साथी · Your smart farming companion</p>
+    </div>
+    <div class="auth-switch">
+      <button type="button" id="loginTab" class="active" onclick="showAuthMode('login')">Login</button>
+      <button type="button" id="signupTab" onclick="showAuthMode('signup')">Sign up</button>
+    </div>
+    <div id="authError" class="auth-error" role="alert"></div>
+    <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+      <div><label class="lbl" for="loginEmail">Email address</label><input class="inp" id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com"></div>
+      <div><label class="lbl" for="loginPassword">Password</label><input class="inp" id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter your password"></div>
+      <button class="btn" type="submit" style="width:100%;padding:14px">Login to Kisan Saathi <i data-lucide="arrow-right" width="17"></i></button>
+    </form>
+    <form id="signupForm" class="auth-form" style="display:none" onsubmit="handleSignup(event)">
+      <div><label class="lbl" for="signupName">Full name</label><input class="inp" id="signupName" autocomplete="name" required maxlength="60" placeholder="Your full name"></div>
+      <div><label class="lbl" for="signupPhone">Mobile number</label><input class="inp" id="signupPhone" type="tel" autocomplete="tel" required pattern="[0-9+\(\)\- ]{8,18}" placeholder="+91 98765 43210"></div>
+      <div><label class="lbl" for="signupEmail">Email address</label><input class="inp" id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div><label class="lbl" for="signupRole">I am a</label><select class="inp" id="signupRole"><option>Farmer</option><option>Buyer</option><option>Logistics Partner</option></select></div>
+      <div><label class="lbl" for="signupPassword">Create password</label><input class="inp" id="signupPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters"></div>
+      <button class="btn" type="submit" style="width:100%;padding:14px">Create account <i data-lucide="user-plus" width="17"></i></button>
+    </form>
+    <p class="auth-note">Demo sign-in: accounts are stored only in this browser on this device. This interface does not provide server-side authentication or secure password storage.</p>
+  </div>
+</div>
+
+<header><div class="wrap"><div class="nav glass">
+  <div class="brand" onclick="go('marketplace')"><div class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#ks-mark"/></svg></div>
+    <div><b>Kisan<i>Saathi</i></b><span class="tag">AI · Zero Middlemen</span><div class="mut">किसान साथी · Farm-gate escrow &amp; geo-logistics</div></div></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <nav class="tabs" id="tabs"><div class="pill" id="pill"></div>
+      <button class="tab on" id="t-marketplace" onclick="go('marketplace')"><i data-lucide="store" width="16"></i><span data-t="tm">Marketplace</span><span class="cnt" id="c-m">0</span></button>
+      <button class="tab" id="t-farmer" onclick="go('farmer')"><i data-lucide="tractor" width="16"></i><span data-t="tf">Farmer Portal</span></button>
+      <button class="tab" id="t-ledger" onclick="go('ledger')"><i data-lucide="receipt" width="16"></i><span data-t="tl">Ledger</span><span class="cnt" id="c-l">0</span></button>
+      <button class="tab" id="t-tools" onclick="go('tools')"><i data-lucide="layout-grid" width="16"></i><span data-t="ts">Smart Farm</span><span class="cnt">6</span></button>
+    </nav>
+    <button class="ic" onclick="toggleLang()" title="हिंदी / English" style="font-weight:800">अ/A</button>
+    <button class="ic" onclick="toggleTheme()" title="Light / Dark"><i data-lucide="sun-moon"></i></button>
+    <button class="ic" onclick="resetDemo()" title="Reset demo data"><i data-lucide="rotate-ccw"></i></button>
+    <div class="user-chip" id="userChip" style="display:none"><span class="user-avatar" id="userAvatar">U</span><span id="userLabel">User</span></div>
+    <button class="btn sm ghost" id="logoutBtn" onclick="logoutUser()" style="display:none">Logout</button>
+  </div></div></div></header>
+
+<main class="wrap">
+<section id="v-marketplace" class="on">
+  <div class="ticker glass"><div class="track" id="track"></div></div>
+  <div class="hero glass">
+    <div>
+      <span class="chip"><span class="dot"></span><span data-t="hc">Direct farm-to-market escrow network</span></span>
+      <h1 id="h1">Bypass intermediaries.<br><span class="grad">Pay farmers 100% direct.</span></h1>
+      <p data-t="hp" class="mut" style="font-size:15px;max-width:560px;line-height:1.6">Verified harvest lots straight from Indian farms, with instant distance-based logistics quotes and a transparent rupee split before you pay.</p>
+    </div>
+    <div>
+      <div class="stat glass"><div class="ic" style="color:var(--acc)"><i data-lucide="badge-percent"></i></div><div><b>0% middleman cut</b><small>Skips the typical 42% mandi markup</small></div></div>
+      <div class="stat glass"><div class="ic" style="color:var(--amb)"><i data-lucide="eye"></i></div><div><b>Full price transparency</b><small>Itemised split before you pay</small></div></div>
+      <div class="stat glass"><div class="ic" style="color:var(--acc)"><i data-lucide="zap"></i></div><div><b>Instant escrow split</b><small>Farmer, fleet and platform settle together</small></div></div>
+      <div class="stat glass"><div class="ic" style="color:var(--amb)"><i data-lucide="sparkles"></i></div><div><b>AI Saathi price advisor</b><small>Fair price and buyer demand for every lot</small></div></div>
+    </div>
+  </div>
+  <div class="bar glass">
+    <div style="position:relative;flex:1;min-width:230px"><i data-lucide="search" width="16" style="position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6"></i>
+      <input id="q" class="inp" style="padding-left:38px;padding-right:46px" oninput="renderMarket()" placeholder="Search crop, farmer or city (Nashik, Muzaffarpur…)"><button type="button" class="ic" id="mic" onclick="listen()" title="Voice search" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:11px"><i data-lucide="mic" width="16"></i></button></div>
+    <select id="sort" class="inp" style="width:auto" onchange="renderMarket()"><option value="new">Newest</option><option value="lo">Price: low → high</option><option value="hi">Price: high → low</option><option value="stock">Most stock</option></select>
+    <div id="grades" style="display:flex;gap:8px;overflow-x:auto"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="none" class="empty glass" style="display:none"><h3>No matching lots</h3><p class="mut" style="margin:6px 0 16px">Clear the filters or list a new harvest from the Farmer Portal.</p><button class="btn" onclick="clearFilters()">Reset filters</button></div>
+</section>
+
+<section id="v-farmer">
+  <div class="split">
+    <div class="glass" style="padding:26px">
+      <span class="mut" style="color:var(--amb);font-weight:800;text-transform:uppercase;letter-spacing:.08em">Farmer onboarding</span>
+      <h2 style="font-size:26px;margin:2px 0 18px">List your harvest lot</h2>
+      <form id="form" onsubmit="addListing(event)" style="display:grid;gap:14px">
+        <div class="two"><div><label class="lbl">Crop / variety *</label><input class="inp" id="f-crop" required maxlength="50" placeholder="Shahi Litchi"></div>
+        <div><label class="lbl">Farmer / FPO *</label><input class="inp" id="f-farmer" required maxlength="40" placeholder="Rameshwar Singh"></div></div>
+        <div class="three">
+          <div><label class="lbl">Origin *</label><select class="inp" id="f-origin"><option>Muzaffarpur</option><option>Patna</option><option>Bhagalpur</option><option>Nashik</option><option>Ratnagiri</option><option>Nagpur</option><option>Indore</option></select></div>
+          <div><label class="lbl">Category *</label><select class="inp" id="f-cat"><option>Fruits</option><option>Grains</option><option>Vegetables</option><option>Cash Crops</option></select></div>
+          <div><label class="lbl">Grade *</label><select class="inp" id="f-grade"><option>Grade A</option><option>Export Grade</option><option>Organic</option></select></div></div>
+        <div class="two"><div><label class="lbl">Quantity (kg) *</label><input class="inp" type="number" id="f-stock" min="20" max="50000" step="10" required oninput="livePayout()" placeholder="500"></div>
+        <div><label class="lbl">Farm-gate price (₹/kg) *</label><input class="inp" type="number" id="f-price" min="5" max="2000" required oninput="livePayout()" placeholder="85"></div></div>
+        <div class="box" style="display:block"><div style="display:flex;gap:12px;align-items:center"><div class="orbai"><i data-lucide="sparkles" width="20"></i></div><div style="flex:1"><div class="lbl" style="margin:0">AI Saathi price advisor</div><b class="d" id="ai-p">Type a crop name to get a fair price</b><div class="mut" id="ai-s"></div></div><button type="button" class="btn sm ghost" id="ai-b" onclick="applyAI()" style="display:none">Use</button></div><div class="sbar" style="margin-top:10px"><i id="ai-m" style="width:0;background:linear-gradient(90deg,#10b981,#f59e0b)"></i></div><div class="mut" id="ai-d" style="margin-top:6px"></div></div>
+        <div class="payout"><div><div style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase">Guaranteed lot value</div><b class="d" id="payout">₹0</b></div><div style="font-size:12px;max-width:180px;text-align:right">100% to your account. Logistics and the 1.5% fee are paid by the buyer.</div></div>
+        <button class="btn" type="submit"><i data-lucide="plus-circle" width="18"></i>Publish to live marketplace</button>
+      </form>
+    </div>
+    <div class="glass" style="padding:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div><h3 style="font-size:20px">Active inventory</h3><div class="mut">Synced live with the marketplace</div></div><span class="badge grn" id="inv-badge"></span></div>
+      <div id="inv" style="display:grid;gap:10px;max-height:560px;overflow-y:auto"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-ledger">
+  <div class="three" style="margin-bottom:22px">
+    <div class="glass lift" style="padding:20px;display:flex;gap:14px;align-items:center"><div class="ic" style="color:var(--acc)"><i data-lucide="indian-rupee"></i></div><div><div class="lbl" style="margin:0">Direct farmer payouts</div><b class="d" style="font-size:24px" id="k-farmer">₹0</b></div></div>
+    <div class="glass lift" style="padding:20px;display:flex;gap:14px;align-items:center"><div class="ic" style="color:var(--amb)"><i data-lucide="piggy-bank"></i></div><div><div class="lbl" style="margin:0">Mandi margin saved</div><b class="d" style="font-size:24px;color:var(--amb)" id="k-saved">₹0</b></div></div>
+    <div class="glass lift" style="padding:20px;display:flex;gap:14px;align-items:center"><div class="ic" style="color:var(--acc)"><i data-lucide="shield-check"></i></div><div><div class="lbl" style="margin:0">Escrow settlements</div><b class="d" style="font-size:24px" id="k-count">0</b></div></div>
+  </div>
+  <div class="glass" style="padding:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--gb)"><div><h2 style="font-size:22px">Escrow settlement &amp; split ledger</h2><div class="mut">Every order splits between farmer, logistics partner and platform</div></div><button class="btn sm" onclick="go('marketplace')">+ New order</button></div>
+    <div id="ledger" style="display:grid;gap:14px;margin-top:16px"></div>
+  </div>
+</section>
+<section id="v-tools"><div style="margin:6px 4px 18px"><h2 class="d" style="font-size:28px">Smart Farm Toolkit</h2><div class="mut">Six modules from seed to market. Tap a card for details.</div></div><div class="grid" id="mods"></div></section>
+</main>
+
+<footer class="wrap foot"><div class="foot-in glass">
+  <div class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#ks-mark"/></svg></div>
+  <div><b class="d">Kisan<span>Saathi</span></b><div class="mut">किसान साथी · Farm-gate escrow &amp; geo-logistics</div></div>
+  <div class="mut foot-note">Demo build. Mandi rates, forecasts and payments are simulated.</div>
+</div></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox glass">
+    <div style="display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--gb)">
+      <div style="display:flex;gap:14px;align-items:center"><div class="ic" style="width:52px;height:52px;font-size:26px" id="m-emoji"></div><div><h3 style="font-size:22px" id="m-title"></h3><div class="mut" id="m-meta"></div></div></div>
+      <button class="ic" onclick="closeModal()" aria-label="Close"><i data-lucide="x"></i></button></div>
+    <div id="m-body" style="display:grid;gap:16px;margin-top:16px">
+      <div class="two">
+        <div class="box" style="display:block"><div style="display:flex;justify-content:space-between"><span class="lbl">Quantity (kg)</span><span class="mut" id="m-max"></span></div>
+          <div style="display:flex;gap:12px;align-items:center"><input type="range" id="m-slider" oninput="setQty(this.value)"><input class="inp" type="number" id="m-qty" style="width:92px;text-align:center" onchange="setQty(this.value)"></div></div>
+        <div class="box" style="display:block"><div style="display:flex;justify-content:space-between"><span class="lbl">Destination hub</span><span class="badge amb" id="m-km"></span></div>
+          <select class="inp" id="m-dest" onchange="quote()"><option value="Patna">Patna Hub (Bihar)</option><option value="Kolkata">Kolkata Market (WB)</option><option value="Delhi">Delhi NCR (Azadpur)</option><option value="Mumbai">Mumbai APMC (Vashi)</option><option value="Bengaluru">Bengaluru Logistics Park</option></select></div>
+      </div>
+      <div class="box" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b class="d">Live route</b><span class="badge grn" id="rt-eta"></span></div><svg viewBox="0 0 400 92" style="width:100%;height:auto;margin-top:6px"><path id="rp" d="M30 62 C120 -10 280 120 370 28" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/></path><circle cx="30" cy="62" r="7" fill="var(--acc)"/><circle cx="370" cy="28" r="7" fill="var(--amb)"/><text id="rt-a" x="30" y="84" font-size="11" font-weight="700" fill="var(--ink)"></text><text id="rt-b" x="370" y="52" text-anchor="end" font-size="11" font-weight="700" fill="var(--ink)"></text><text font-size="20" text-anchor="middle" dy="6"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#rp"/></animateMotion>🚚</text></svg></div>
+      <div class="box" style="display:block">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px"><b class="d">Price transparency &amp; escrow split</b><span class="badge amb" id="m-save"></span></div>
+        <div class="sbar"><i id="b-f" style="background:#10b981"></i><i id="b-l" style="background:#f59e0b"></i><i id="b-p" style="background:#0f766e"></i></div>
+        <div class="leg"><span style="--c:#10b981">Farmer payout</span><span style="--c:#f59e0b">Logistics</span><span style="--c:#0f766e">Platform 1.5%</span><span id="m-pct" style="margin-left:auto;color:var(--acc)"></span></div>
+        <div class="two" style="margin-top:14px">
+          <div class="box" style="display:block;opacity:.85"><div class="lbl">Traditional mandi</div>
+            <div class="row"><span>Farmer receives</span><b id="x-f"></b></div><div class="row" style="color:#ef4444"><span>Dalal / agents (+42%)</span><b id="x-m"></b></div><div class="row t"><span>Buyer cost</span><b id="x-t" style="text-decoration:line-through"></b></div></div>
+          <div class="box" style="display:block;border-color:var(--acc)"><div class="lbl" style="color:var(--acc)">Kisan Saathi escrow</div>
+            <div class="row"><span>Farmer payout</span><b id="k-f" style="color:var(--acc)"></b></div><div class="row"><span>Logistics</span><b id="k-l"></b></div><div class="row"><span>Platform (1.5%)</span><b id="k-p"></b></div><div class="row t"><span>Total payable</span><b id="k-t" style="color:var(--acc);font-size:16px"></b></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="pay()"><i data-lucide="shield-check" width="18"></i>Simulate escrow payment</button></div>
+    </div>
+    <div id="m-done" style="display:none;text-align:center;margin-top:20px">
+      <div class="ok"><i data-lucide="check" width="34" stroke-width="3"></i></div>
+      <h3 style="font-size:24px;margin:14px 0 4px">Payout split dispatched!</h3><div class="mut" id="r-id"></div>
+      <div class="box" id="r-box" style="display:block;max-width:420px;margin:16px auto;text-align:left"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="closeModal();go('ledger')">View ledger</button><button class="btn ghost" onclick="closeModal()">Continue browsing</button></div>
+    </div>
+  </div>
+</div>
+<button class="fab glass" onclick="saathi()" aria-label="Kisan Saathi assistant"><span class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#ks-mark"/></svg></span></button>
+<div class="sa glass" id="sa"><div class="sa-head"><span class="logo"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#ks-mark"/></svg></span><b class="d">किसान साथी AI</b></div><div class="mut" id="sa-o" style="margin:8px 0 12px;min-height:44px;line-height:1.5"></div><div id="sa-c" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+<div class="modal" id="tm" onclick="if(event.target===this)closeTool()"><div class="mbox glass"><div style="display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--gb)"><div style="display:flex;gap:14px;align-items:center"><div class="ic" id="tm-ic" style="width:52px;height:52px;color:var(--acc)"></div><div><h3 style="font-size:22px" id="tm-t"></h3><div class="mut" id="tm-s"></div></div></div><button class="ic" onclick="closeTool()" aria-label="Close"><i data-lucide="x"></i></button></div><div id="tm-b" style="margin-top:16px;display:grid;gap:14px"></div></div></div>
+<div id="toasts"></div>
+
+<script>
+const KL='kisansaathi_listings_v2',KG='kisansaathi_ledger_v2',KT='kisansaathi_theme';
+const DEF_L=[
+{id:'LOT-101',crop:'Shahi Litchi (GI Tagged)',farmer:'Rameshwar Prasad',origin:'Muzaffarpur',category:'Fruits',grade:'Export Grade',stock:600,price:85,emoji:'🍒'},
+{id:'LOT-102',crop:'Katarni Aromatic Rice',farmer:'Suresh Yadav FPO',origin:'Bhagalpur',category:'Grains',grade:'Grade A',stock:2400,price:58,emoji:'🌾'},
+{id:'LOT-103',crop:'Organic Red Onions',farmer:'Anil Deshmukh',origin:'Nashik',category:'Vegetables',grade:'Organic',stock:1800,price:24,emoji:'🧅'},
+{id:'LOT-104',crop:'Alphonso Hapus Mangoes',farmer:'Pravin Patil',origin:'Ratnagiri',category:'Fruits',grade:'Export Grade',stock:450,price:145,emoji:'🥭'},
+{id:'LOT-105',crop:'Sona Masoori Steam Rice',farmer:'Maheshwari Krishi Samiti',origin:'Patna',category:'Grains',grade:'Grade A',stock:3000,price:42,emoji:'🍚'},
+{id:'LOT-106',crop:'Organic Nagpur Oranges',farmer:'Devendra Raut',origin:'Nagpur',category:'Fruits',grade:'Organic',stock:950,price:48,emoji:'🍊'}];
+const DEF_G=[{txnId:'KS-749201',timestamp:'Today, 11:20 AM',crop:'Shahi Litchi (GI Tagged)',farmer:'Rameshwar Prasad',route:'Muzaffarpur → Patna (75 km)',qty:120,farmerPayout:10200,logisticsCost:485,platformFee:153,totalPaid:10838,savedVsMandi:3646}];
+const DIST={Muzaffarpur:{Patna:75,Kolkata:630,Delhi:1040,Mumbai:1760,Bengaluru:2090},Patna:{Patna:25,Kolkata:580,Delhi:1060,Mumbai:1730,Bengaluru:2040},Bhagalpur:{Patna:240,Kolkata:420,Delhi:1280,Mumbai:1940,Bengaluru:2110},Nashik:{Patna:1540,Kolkata:1740,Delhi:1220,Mumbai:168,Bengaluru:1020},Ratnagiri:{Patna:1890,Kolkata:1980,Delhi:1680,Mumbai:330,Bengaluru:740},Nagpur:{Patna:990,Kolkata:1120,Delhi:1060,Mumbai:820,Bengaluru:1090},Indore:{Patna:1180,Kolkata:1590,Delhi:810,Mumbai:585,Bengaluru:1340}};
+const EMOJI={Fruits:'🥭',Grains:'🌾',Vegetables:'🥬','Cash Crops':'🌿'};
+let L=[],G=[],grade='All',item=null,Q=null,tab='marketplace';
+const $=id=>document.getElementById(id);
+
+const AUTH_USERS_KEY='kisansaathi_demo_users_v1',AUTH_SESSION_KEY='kisansaathi_demo_session_v1';
+function getAuthUsers(){try{return JSON.parse(localStorage.getItem(AUTH_USERS_KEY))||[]}catch(e){return []}}
+function showAuthMode(mode){
+  $('loginForm').style.display=mode==='login'?'grid':'none';
+  $('signupForm').style.display=mode==='signup'?'grid':'none';
+  $('loginTab').classList.toggle('active',mode==='login');
+  $('signupTab').classList.toggle('active',mode==='signup');
+  $('authError').style.display='none';
+}
+function authError(message){$('authError').textContent=message;$('authError').style.display='block'}
+function enterApp(user){
+  try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify({email:user.email,name:user.name,role:user.role}))}catch(e){}
+  $('authScreen').classList.add('hidden');
+  $('userChip').style.display='flex';$('logoutBtn').style.display='inline-flex';
+  $('userLabel').textContent=user.name;$('userAvatar').textContent=(user.name||'U').trim().charAt(0).toUpperCase();
+  toast('Welcome to Kisan Saathi, '+user.name+'!');
+}
+function handleSignup(e){
+  e.preventDefault();
+  const name=$('signupName').value.trim(),phone=$('signupPhone').value.trim(),email=$('signupEmail').value.trim().toLowerCase(),password=$('signupPassword').value,role=$('signupRole').value;
+  const users=getAuthUsers();
+  if(users.some(u=>u.email===email)){authError('An account with this email already exists. Please login.');return}
+  users.push({name,phone,email,password,role});
+  try{localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(users))}catch(err){authError('Could not save account in this browser.');return}
+  enterApp({name,email,role});
+}
+function handleLogin(e){
+  e.preventDefault();
+  const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
+  const user=getAuthUsers().find(u=>u.email===email&&u.password===password);
+  if(!user){authError('Email or password is incorrect. If you are new, please sign up first.');return}
+  enterApp(user);
+}
+function logoutUser(){
+  try{localStorage.removeItem(AUTH_SESSION_KEY)}catch(e){}
+  $('authScreen').classList.remove('hidden');$('userChip').style.display='none';$('logoutBtn').style.display='none';
+  $('loginForm').reset();showAuthMode('login');
+}
+function restoreAuthSession(){
+  try{
+    const session=JSON.parse(localStorage.getItem(AUTH_SESSION_KEY)||'null');
+    if(!session)return;
+    const user=getAuthUsers().find(u=>u.email===session.email);
+    if(user){$('authScreen').classList.add('hidden');$('userChip').style.display='flex';$('logoutBtn').style.display='inline-flex';$('userLabel').textContent=user.name;$('userAvatar').textContent=(user.name||'U').trim().charAt(0).toUpperCase()}
+  }catch(e){}
+}
+
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+
+function load(){try{L=JSON.parse(localStorage.getItem(KL))||DEF_L.map(x=>({...x}));G=JSON.parse(localStorage.getItem(KG))||DEF_G.map(x=>({...x}))}catch(e){L=DEF_L.map(x=>({...x}));G=DEF_G.map(x=>({...x}))}}
+function save(){try{localStorage.setItem(KL,JSON.stringify(L));localStorage.setItem(KG,JSON.stringify(G))}catch(e){}$('c-m').textContent=L.length;$('c-l').textContent=G.length}
+function resetDemo(){L=DEF_L.map(x=>({...x}));G=DEF_G.map(x=>({...x}));save();renderAll();toast('Demo data restored')}
+function toggleTheme(){const d=document.documentElement,dark=getComputedStyle(d).colorScheme==='dark';const n=dark?'light':'dark';d.dataset.theme=n;try{localStorage.setItem(KT,n)}catch(e){}}
+
+function go(t){tab=t;['marketplace','farmer','ledger','tools'].forEach(n=>{$('v-'+n).classList.toggle('on',n===t);$('t-'+n).classList.toggle('on',n===t)});movePill();icons()}
+function movePill(){const b=$('t-'+tab),p=$('pill');p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft}px)`}
+
+function renderGrades(){$('grades').innerHTML=['All','Grade A','Export Grade','Organic'].map(g=>`<button class="gp ${g===grade?'on':''}" onclick="setGrade('${g}')">${g==='All'?'All lots':g}</button>`).join('')}
+function setGrade(g){grade=g;renderGrades();renderMarket()}
+function clearFilters(){$('q').value='';grade='All';renderGrades();renderMarket()}
+function renderMarket(){
+  const q=al($('q').value.trim().toLowerCase()),s=$('sort').value;
+  let r=L.filter(i=>(grade==='All'||i.grade===grade)&&(!q||[i.crop,i.farmer,i.origin,i.category].some(v=>v.toLowerCase().includes(q))));
+  if(s==='lo')r.sort((a,b)=>a.price-b.price);if(s==='hi')r.sort((a,b)=>b.price-a.price);if(s==='stock')r.sort((a,b)=>b.stock-a.stock);if(s==='new')r.reverse();
+  $('none').style.display=r.length?'none':'block';
+  $('grid').innerHTML=r.map((i,n)=>{const out=i.stock<=0;return `<article class="card glass lift" style="animation-delay:${n*60}ms">
+    <div style="display:flex;justify-content:space-between;gap:10px"><div class="ic" style="width:50px;height:50px;font-size:26px">${esc(i.emoji||'🌱')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-content:start"><span class="badge ${i.grade==='Export Grade'?'amb':i.grade==='Organic'?'grn':''}">${esc(i.grade)}</span><span class="badge">${esc(i.category)}</span></div></div>
+    <div><h3 style="font-size:20px;line-height:1.25">${esc(i.crop)}</h3><div class="mut" style="display:flex;gap:14px;margin-top:6px"><span style="display:flex;gap:5px;align-items:center"><i data-lucide="user-check" width="14"></i>${esc(i.farmer)}</span><span style="display:flex;gap:5px;align-items:center"><i data-lucide="map-pin" width="14"></i>${esc(i.origin)}</span></div></div>
+    <div class="box"><div><div class="lbl" style="margin:0">Direct farm-gate</div><span class="price d">₹${i.price}</span> <span class="mut">/ kg</span> <span class="old">₹${Math.round(i.price*1.42)}</span></div>
+      <div style="text-align:right"><div class="lbl" style="margin:0">Available</div><b class="d" style="color:${out?'#ef4444':'inherit'}">${out?'Sold out':i.stock.toLocaleString('en-IN')+' kg'}</b></div></div>
+    <button class="btn" ${out?'disabled':''} onclick="openModal('${esc(i.id)}')"><i data-lucide="${out?'ban':'calculator'}" width="16"></i>${out?'Lot sold out':'Order &amp; get quote'}</button></article>`}).join('');
+  icons()}
+
+function livePayout(){$('payout').textContent=inr((+$('f-stock').value||0)*(+$('f-price').value||0))}
+function addListing(e){e.preventDefault();
+  const stock=Math.max(20,+$('f-stock').value),price=Math.max(5,+$('f-price').value),cat=$('f-cat').value;
+  const n=L.reduce((m,x)=>Math.max(m,parseInt(x.id.replace(/\D/g,''))||0),100)+1;
+  L.push({id:'LOT-'+n,crop:$('f-crop').value.trim(),farmer:$('f-farmer').value.trim(),origin:$('f-origin').value,category:cat,grade:$('f-grade').value,stock,price,emoji:EMOJI[cat]||'🌱'});
+  save();renderAll();$('form').reset();livePayout();adv();toast('Harvest published to the live marketplace')}
+function renderInv(){
+  $('inv-badge').textContent=L.length+' active lots';
+  $('inv').innerHTML=L.length?L.slice().reverse().map(i=>`<div class="box" style="align-items:flex-start"><div><b>${esc(i.emoji||'🌱')} ${esc(i.crop)}</b><div class="mut">${esc(i.farmer)} · ${esc(i.origin)} · ${esc(i.grade)}</div><div style="font-size:13px;font-weight:700;margin-top:4px">${i.stock.toLocaleString('en-IN')} kg @ ₹${i.price}/kg = <span style="color:var(--acc)">${inr(i.stock*i.price)}</span></div></div>
+    <div style="display:flex;gap:6px"><button class="btn sm ghost" title="Add 100 kg" onclick="restock('${esc(i.id)}')">+100</button><button class="btn sm danger" title="Remove" onclick="removeLot('${esc(i.id)}')"><i data-lucide="trash-2" width="14"></i></button></div></div>`).join(''):'<div class="mut" style="text-align:center;padding:30px">No active lots yet.</div>';icons()}
+function restock(id){const i=L.find(x=>x.id===id);if(i){i.stock+=100;save();renderAll();toast('Added 100 kg to '+i.crop)}}
+function removeLot(id){if(!confirm('Remove this lot from the marketplace?'))return;L=L.filter(x=>x.id!==id);save();renderAll();toast('Lot removed')}
+
+function renderLedger(){
+  $('k-farmer').textContent=inr(G.reduce((s,t)=>s+t.farmerPayout,0));$('k-saved').textContent=inr(G.reduce((s,t)=>s+t.savedVsMandi,0));$('k-count').textContent=G.length+(G.length===1?' order':' orders');
+  $('ledger').innerHTML=G.length?G.map(t=>{const f=t.farmerPayout/t.totalPaid*100,l=t.logisticsCost/t.totalPaid*100,p=100-f-l;return `<div class="box" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b class="d" style="font-size:17px">${esc(t.crop)}</b><div class="mut">#${esc(t.txnId)} · ${esc(t.timestamp)} · ${esc(t.route)} · ${t.qty} kg</div></div><span class="badge amb">Saved ${inr(t.savedVsMandi)}</span></div>${track(t)}
+    <div class="sbar" style="margin:12px 0 8px"><i style="width:${f}%;background:#10b981"></i><i style="width:${l}%;background:#f59e0b"></i><i style="width:${p}%;background:#0f766e"></i></div>
+    <div class="leg" style="margin:0"><span style="--c:#10b981">Farmer ${inr(t.farmerPayout)}</span><span style="--c:#f59e0b">Logistics ${inr(t.logisticsCost)}</span><span style="--c:#0f766e">Platform ${inr(t.platformFee)}</span><b style="margin-left:auto;color:var(--ink)">Total ${inr(t.totalPaid)}</b></div></div>`}).join(''):'<div class="mut" style="text-align:center;padding:30px">No settlements yet. Place your first order from the marketplace.</div>'}
+
+function openModal(id){item=L.find(x=>x.id===id);if(!item||item.stock<=0)return;
+  $('m-emoji').textContent=item.emoji||'🌱';$('m-title').textContent=item.crop;$('m-meta').textContent=`${item.farmer} · ${item.origin} · ${item.grade} · ₹${item.price}/kg`;
+  const max=item.stock,min=Math.min(10,max),def=Math.min(100,max);
+  [$('m-slider'),$('m-qty')].forEach(el=>{el.min=min;el.max=max;el.step=5});$('m-max').textContent='Max '+max.toLocaleString('en-IN')+' kg';
+  $('m-body').style.display='grid';$('m-done').style.display='none';$('m-qty').value=$('m-slider').value=def;quote();
+  $('modal').classList.add('on');document.body.style.overflow='hidden';icons()}
+function closeModal(){$('modal').classList.remove('on');document.body.style.overflow=''}
+function setQty(v){if(!item)return;v=Math.min(item.stock,Math.max(+$('m-slider').min,Math.round(+v||0)));$('m-qty').value=$('m-slider').value=v;quote()}
+function quote(){
+  const qty=+$('m-qty').value,dest=$('m-dest').value,km=DIST[item.origin][dest];
+  const fp=qty*item.price,lg=Math.round(150+km*qty*.0372),pf=Math.round(fp*.015),tot=fp+lg+pf,mandi=fp*1.42;
+  Q={qty,dest,km,fp,lg,pf,tot,saved:Math.max(0,Math.round(mandi-tot))};
+  $('m-km').textContent=km+' km';$('rt-a').textContent=item.origin;$('rt-b').textContent=dest;{const h=Math.round(km/42+3);$('rt-eta').textContent='ETA ~'+(h<48?h+' hrs':Math.ceil(h/24)+' days')+' · '+km+' km'+(item.category==='Fruits'?' · cold-chain':'')}$('m-save').textContent='You save '+inr(Q.saved)+' vs mandi';
+  $('b-f').style.width=fp/tot*100+'%';$('b-l').style.width=lg/tot*100+'%';$('b-p').style.width=pf/tot*100+'%';$('m-pct').textContent=(fp/tot*100).toFixed(1)+'% direct to farmer';
+  $('x-f').textContent=inr(fp);$('x-m').textContent='+'+inr(mandi-fp);$('x-t').textContent=inr(mandi+lg);
+  $('k-f').textContent=inr(fp);$('k-l').textContent=inr(lg);$('k-p').textContent=inr(pf);$('k-t').textContent=inr(tot)}
+function pay(){if(!item||!Q)return;
+  const live=L.find(x=>x.id===item.id);if(!live||live.stock<Q.qty){toast('Stock changed. Please re-check the quantity.');return}
+  const t={txnId:'KS-'+Math.floor(100000+Math.random()*900000),timestamp:'Today, '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),crop:item.crop,farmer:item.farmer,route:`${item.origin} → ${Q.dest} (${Q.km} km)`,qty:Q.qty,farmerPayout:Q.fp,logisticsCost:Q.lg,platformFee:Q.pf,totalPaid:Q.tot,savedVsMandi:Q.saved,stage:0};
+  G.unshift(t);live.stock-=Q.qty;save();renderAll();
+  $('r-id').textContent='Transaction ID: #'+t.txnId;
+  $('r-box').innerHTML=[['Crop',esc(t.crop)+' ('+t.qty+' kg)'],['Farmer paid',inr(t.farmerPayout)],['Logistics fleet',inr(t.logisticsCost)],['Platform fee',inr(t.platformFee)],['Total paid',inr(t.totalPaid)]].map((r,i)=>`<div class="row ${i===4?'t':''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('m-body').style.display='none';$('m-done').style.display='block';icons()}
+
+function toast(m){const d=document.createElement('div');d.className='toast glass';d.textContent=m;$('toasts').appendChild(d);setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity=0;setTimeout(()=>d.remove(),400)},2800)}
+function renderAll(){renderMarket();renderInv();renderLedger();$('c-m').textContent=L.length;$('c-l').textContent=G.length}
+
+document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px');if(g.classList.contains('lift')){g.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');g.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*8+'deg')}});
+document.addEventListener('pointerout',e=>{const g=e.target.closest&&e.target.closest('.lift');if(g){g.style.setProperty('--rx','0deg');g.style.setProperty('--ry','0deg')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('resize',movePill);
+try{const t=localStorage.getItem(KT);if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+let lang='en';const tr=(e,h)=>lang==='hi'?h:e;
+const T={ts:['Smart Farm','स्मार्ट खेती'],tm:['Marketplace','बाज़ार'],tf:['Farmer Portal','किसान पोर्टल'],tl:['Ledger','हिसाब-खाता'],hc:['Direct farm-to-market escrow network','सीधा खेत-से-बाज़ार एस्क्रो नेटवर्क'],hp:['Verified harvest lots straight from Indian farms, with instant distance-based logistics quotes and a transparent rupee split before you pay.','भारतीय खेतों से सीधे जाँची हुई फसल, तुरंत दूरी-आधारित ढुलाई का भाव और भुगतान से पहले पूरा पारदर्शी बँटवारा।']};
+const H1=['Bypass intermediaries.<br><span class="grad">Pay farmers 100% direct.</span>','बिचौलिए हटाइए।<br><span class="grad">किसान को 100% सीधा भुगतान।</span>'];
+function applyLang(){const h=lang==='hi'?1:0;document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][h]);$('h1').innerHTML=H1[h];$('q').placeholder=tr('Search crop, farmer or city (Nashik, Muzaffarpur…)','फसल, किसान या शहर खोजें (नासिक, मुज़फ़्फ़रपुर…)');renderTk();tick();adv();saChips();renderMods();requestAnimationFrame(movePill)}
+function toggleLang(){lang=lang==='hi'?'en':'hi';try{localStorage.setItem('kisansaathi_lang',lang)}catch(e){}applyLang()}
+const HI={'आम':'mango','लीची':'litchi','चावल':'rice','प्याज':'onion','संतरा':'orange','पटना':'patna','नासिक':'nashik','मुजफ्फरपुर':'muzaffarpur','भागलपुर':'bhagalpur'};
+const al=q=>Object.keys(HI).reduce((a,k)=>a.split(k).join(HI[k]),q);
+function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast(tr('Voice search is not supported in this browser','इस ब्राउज़र में वॉइस सर्च उपलब्ध नहीं है'));return}
+  const r=new R();r.lang=lang==='hi'?'hi-IN':'en-IN';$('mic').classList.add('rec');r.onresult=e=>{$('q').value=e.results[0][0].transcript;renderMarket()};r.onend=()=>$('mic').classList.remove('rec');r.onerror=()=>toast(tr('Could not hear you. Try again.','सुनाई नहीं दिया। फिर से बोलें।'));try{r.start()}catch(e){}}
+
+const TK=[['🍒','Litchi',92],['🌾','Rice',55],['🧅','Onion',23],['🥭','Mango',140],['🍊','Orange',47],['🍅','Tomato',21],['🥔','Potato',17],['🌽','Maize',24]].map(x=>({e:x[0],n:x[1],b:x[2],p:x[2],d:0}));
+function renderTk(){const h=`<div class="tk"><span class="dot"></span>${tr('Live mandi rates (simulated)','लाइव मंडी भाव (सिमुलेटेड)')}</div>`+TK.map((x,i)=>`<div class="tk" style="cursor:pointer" title="30-day forecast" onclick="openTool('prc',${i})">${x.e} ${x.n} <b>₹<span data-p="${i}">${x.p}</span>/kg</b><span data-d="${i}"></span></div>`).join('');$('track').innerHTML=h+h}
+function tick(first){TK.forEach((x,i)=>{if(!first)x.p=Math.max(5,+(x.p*(1+(Math.random()-.5)*.03)).toFixed(1));x.d=(x.p-x.b)/x.b*100;document.querySelectorAll(`[data-p="${i}"]`).forEach(e=>e.textContent=x.p);document.querySelectorAll(`[data-d="${i}"]`).forEach(e=>{e.textContent=(x.d>=0?'▲ ':'▼ ')+Math.abs(x.d).toFixed(1)+'%';e.className=x.d>=0?'up':'dn'})})}
+
+const BASE=[['litchi',85],['rice',52],['onion',22],['mango',130],['orange',45],['tomato',20],['potato',17],['wheat',28],['maize',24],['banana',30],['dal',80],['lentil',75]],CB={Fruits:70,Grains:40,Vegetables:25,'Cash Crops':60},GM={'Grade A':1,'Export Grade':1.18,Organic:1.12};
+let aiFair=0;
+function adv(){const c=$('f-crop').value.trim().toLowerCase();
+  if(c.length<3){aiFair=0;$('ai-p').textContent=tr('Type a crop name to get a fair price','उचित भाव के लिए फसल का नाम लिखें');$('ai-s').textContent='';$('ai-d').textContent='';$('ai-m').style.width='0';$('ai-b').style.display='none';return}
+  const hit=BASE.find(b=>c.includes(b[0])),base=hit?hit[1]:CB[$('f-cat').value];let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))%97;
+  const dem=45+h%50;aiFair=Math.round(base*GM[$('f-grade').value]*(1+(dem-70)/400));
+  const p=+$('f-price').value,ra=p/aiFair,days=Math.min(14,Math.max(1,Math.round(2+(ra-1)*20+(100-dem)/20)));
+  $('ai-p').textContent=tr(`₹${aiFair}/kg suggested`,`₹${aiFair}/किग्रा सुझाव`);
+  $('ai-s').textContent=!p?tr('Fair price from grade, season and demand','ग्रेड, मौसम और माँग के आधार पर उचित भाव'):ra<.92?tr('Below fair price. You may be leaving money on the table.','उचित भाव से कम। आप कम कमा रहे हैं।'):ra<=1.08?tr(`Fair price. Likely to sell in about ${days} days.`,`उचित भाव। लगभग ${days} दिन में बिकने की संभावना।`):tr(`Above market. May take about ${days} days to sell.`,`बाज़ार से ऊपर। बिकने में लगभग ${days} दिन लग सकते हैं।`);
+  $('ai-m').style.width=dem+'%';$('ai-d').textContent=tr(`Buyer demand ${dem}%`,`खरीदार माँग ${dem}%`);$('ai-b').style.display='';$('ai-b').textContent=tr('Use','लगाएँ')}
+function applyAI(){if(!aiFair)return;$('f-price').value=aiFair;livePayout();adv()}
+['f-crop','f-cat','f-grade','f-price'].forEach(id=>$(id).addEventListener('input',adv));
+
+const ST=[['Escrow locked','एस्क्रो लॉक'],['Picked up','माल उठाया'],['In transit','रास्ते में'],['Delivered · paid','डिलीवर · भुगतान']];
+function track(t){const s=t.stage??3;return `<div class="trk">${ST.map((n,i)=>`<div class="st ${i<s?'fin':i===s?'cur':''}"><i></i>${tr(n[0],n[1])}</div>`).join('')}</div>`}
+setInterval(()=>{let ch=false;G.forEach(t=>{if(t.stage!==undefined&&t.stage<3){t.stage++;ch=true;if(t.stage===3)toast(tr('Delivered. Farmer paid ','डिलीवर हुआ। किसान को भुगतान ')+inr(t.farmerPayout))}});if(ch){save();renderLedger()}},7000);
+
+function saathi(){const p=$('sa');p.classList.toggle('on');if(p.classList.contains('on'))saChips()}
+function typeOut(t){const el=$('sa-o');let n=0;clearInterval(typeOut.t);typeOut.t=setInterval(()=>{el.textContent=t.slice(0,++n);if(n>=t.length)clearInterval(typeOut.t)},16)}
+function saChips(){clearInterval(typeOut.t);$('sa-o').textContent=tr('Ask me about prices, lots or routes.','भाव, लॉट या रूट के बारे में पूछें।');
+  $('sa-c').innerHTML=[['c',tr('Cheapest lot','सबसे सस्ता लॉट')],['s',tr('Biggest stock','सबसे ज़्यादा स्टॉक')],['n',tr('Nearest to Patna','पटना के सबसे पास')],['m',tr('Top mover today','आज का सबसे तेज़ भाव')]].map(x=>`<button class="gp" onclick="sa('${x[0]}')">${x[1]}</button>`).join('')}
+function sa(k){const a=L.filter(x=>x.stock>0);let t;
+  if(k==='m'){const m=TK.slice().sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))[0];t=tr(`${m.n} is moving most: ${m.d>=0?'up':'down'} ${Math.abs(m.d).toFixed(1)}% to ₹${m.p}/kg.`,`${m.n} का भाव सबसे ज़्यादा ${m.d>=0?'बढ़ा':'घटा'}: ${Math.abs(m.d).toFixed(1)}%, अब ₹${m.p}/किग्रा।`)}
+  else if(!a.length)t=tr('No lots in stock right now.','अभी कोई लॉट स्टॉक में नहीं है।');
+  else{const i=k==='c'?a.slice().sort((x,y)=>x.price-y.price)[0]:k==='s'?a.slice().sort((x,y)=>y.stock-x.stock)[0]:a.slice().sort((x,y)=>DIST[x.origin].Patna-DIST[y.origin].Patna)[0];
+    t=`${i.emoji} ${i.crop}: ₹${i.price}/kg, ${i.stock.toLocaleString('en-IN')} kg, ${i.farmer} (${i.origin}, ${DIST[i.origin].Patna} km ${tr('from Patna','पटना से')}).`}
+  typeOut(t)}
+
+['🌾','🍒','🥭','🧅','🍊','🚜','🥬','🌽'].forEach((e,i)=>{const d=document.createElement('div');d.className='fe';d.textContent=e;d.style.cssText=`font-size:${30+i%3*14}px;left:${(i*13+6)%92}%;top:${(i*29+8)%84}%;--t:${8+i*1.3}s;--dl:-${i*1.7}s`;document.body.appendChild(d)});
+try{lang=localStorage.getItem('kisansaathi_lang')||'en'}catch(e){}
+setInterval(()=>tick(),3000);
+
+let cur=null,wm=[],W=[];try{W=JSON.parse(localStorage.getItem('kisansaathi_waste'))||[]}catch(e){}
+const sel=(id,l,o,v)=>`<div><label class="lbl">${l}</label><select class="inp" id="${id}" onchange="runTool()">${o.map((x,i)=>`<option${i===(v||0)?' selected':''}>${x}</option>`).join('')}</select></div>`;
+const num=(id,l,v)=>`<div><label class="lbl">${l}</label><input class="inp" type="number" id="${id}" value="${v}" min="0" oninput="runTool()"></div>`;
+const out=h=>{const r=$('tm-r');if(r)r.innerHTML=h};
+const kv=(a,b,c)=>`<div class="row${c?' '+c:''}"><span>${a}</span><b>${b}</b></div>`;
+const big=(l,v,s)=>`<div class="payout"><div><div style="font-size:11px;font-weight:800;letter-spacing:.07em">${l}</div><b class="d">${v}</b></div><div style="font-size:12px;max-width:210px;text-align:right">${s}</div></div>`;
+const DZ=[{n:'Leaf Blight',sym:'Brown, water-soaked lesions spreading from leaf edges, yellow halo, leaves dry out.',org:'Neem oil 3 ml/L spray, remove infected leaves, improve drainage, rotate crops.',chem:'Mancozeb 2.5 g/L or copper oxychloride 3 g/L; repeat after 10 days.'},
+{n:'Leaf Rust',sym:'Orange-brown powdery pustules under the leaf, early leaf drop.',org:'Sulphur dust, uproot volunteer plants, neem extract spray.',chem:'Propiconazole 1 ml/L or tebuconazole 1 ml/L at first sign.'},
+{n:'Powdery Mildew',sym:'White powder on upper leaf surface, curled and stunted young leaves.',org:'1% milk solution or baking soda 5 g/L, widen plant spacing.',chem:'Wettable sulphur 2 g/L or hexaconazole 1 ml/L.'},
+{n:'Healthy',sym:'Even green colour with no spots, pustules or curling.',org:'Keep balanced nutrition and scout weekly.',chem:'No spray needed.'}];
+function leaf(f){const b=$('lf'),go2=seed=>{b.classList.add('scan');$('tm-r').innerHTML='';setTimeout(()=>{b.classList.remove('scan');const d=DZ[seed%4],c=82+seed%15;out(`<div class="box" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b class="d" style="font-size:22px;color:${seed%4===3?'var(--acc)':'var(--amb)'}">${d.n}</b><span class="badge grn">${c}% confidence</span></div><div class="sbar" style="margin:10px 0"><i style="width:${c}%;background:#10b981"></i></div>${kv('Symptoms',d.sym)}${kv('Organic care',d.org)}${kv('Chemical care',d.chem)}<div class="mut" style="margin-top:8px">Demo model with simulated output. Follow the pesticide label and confirm with your local KVK or agriculture officer.</div></div>`)},1600)};
+  if(f){const r=new FileReader();r.onload=()=>{b.style.backgroundImage=`url(${r.result})`;b.textContent='';go2(f.size+f.name.length)};r.readAsDataURL(f)}
+  else{b.style.backgroundImage='radial-gradient(circle at 30% 40%,#7c4a1d 0 8%,transparent 9%),radial-gradient(circle at 62% 58%,#a16207 0 6%,transparent 7%),linear-gradient(135deg,#166534,#4ade80)';b.textContent='';go2(Math.floor(Math.random()*100))}}
+const BY=[['GreenGas Bio-CNG Plant',['Paddy straw','Wheat straw','Cotton stalk','Vegetable waste'],1300,28],['Biomass Pellet Plant',['Paddy straw','Rice husk','Cotton stalk'],1600,46],['Saathi Compost FPO',['Paddy straw','Wheat straw','Rice husk','Cotton stalk','Vegetable waste'],800,12],['Paper and Board Mill',['Wheat straw','Rice husk'],2000,85],['Mushroom Substrate Growers',['Paddy straw','Wheat straw'],1100,20],['Dairy Fodder Traders',['Paddy straw','Wheat straw'],900,15]];
+function confirmW(i){const m=wm[i];W.unshift({t:$('w-t').value,q:+$('w-q').value,b:m.n,inc:m.inc,d:new Date().toLocaleDateString('en-IN')});try{localStorage.setItem('kisansaathi_waste',JSON.stringify(W))}catch(e){}toast('Pickup requested from '+m.n);runTool()}
+const MODS=[
+{k:'dis',id:'HS19',ic:'scan-search',t:['AI Crop Disease Detection','AI फसल रोग पहचान'],d:['Upload or capture a leaf photo and get a diagnosis with treatment steps.','पत्ती की फोटो डालें और रोग व इलाज जानें।'],
+ h:()=>`<div class="box" style="display:block;text-align:center"><div class="lf" id="lf">Add a leaf photo to scan</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><label class="btn"><i data-lucide="upload" width="16"></i>Upload photo<input type="file" accept="image/*" hidden onchange="leaf(this.files[0])"></label><label class="btn ghost"><i data-lucide="camera" width="16"></i>Use camera<input type="file" accept="image/*" capture="environment" hidden onchange="leaf(this.files[0])"></label><button class="btn ghost" onclick="leaf(null)">Try sample leaf</button></div></div>`},
+{k:'irr',id:'HS20',ic:'droplets',t:['Smart Irrigation Advisor','स्मार्ट सिंचाई सलाह'],d:['Water needed in litres per acre and a ready irrigation schedule.','प्रति एकड़ पानी की ज़रूरत और सिंचाई का समय।'],
+ h:()=>`<div class="two">${sel('i-so','Soil type',['Sandy','Loam','Clay'],1)}${sel('i-cr','Crop',['Wheat','Rice','Maize','Tomato','Sugarcane','Potato'])}${sel('i-sg','Crop stage',['Sowing','Vegetative','Flowering','Maturity'],1)}${sel('i-w','Weather',['Hot & dry','Normal','Humid','Rainy'],1)}</div>`,
+ run(){const so=$('i-so').value,cr=$('i-cr').value,sg=$('i-sg').value,w=$('i-w').value,et={'Hot & dry':6.5,Normal:4.5,Humid:3.5,Rainy:1}[w],kc={Sowing:.45,Vegetative:.85,Flowering:1.15,Maturity:.7}[sg],cf={Rice:1.3,Wheat:.9,Maize:1,Tomato:1.05,Sugarcane:1.2,Potato:.95}[cr],sf={Sandy:1.2,Loam:1,Clay:.85}[so];
+  const mm=et*kc*cf*sf,day=Math.round(mm*4047),iv=Math.max(1,{Sandy:2,Loam:4,Clay:6}[so]-(w==='Hot & dry'?1:0)+(w==='Rainy'?2:0)),tips=[{Sandy:'Sandy soil drains fast: irrigate in short, frequent cycles and add compost to hold moisture.',Loam:'Irrigate when the top 5 cm of soil feels dry.',Clay:'Clay holds water: irrigate slowly and avoid waterlogging.'}[so],w==='Hot & dry'?'Irrigate between 5 and 8 AM or after 6 PM to cut evaporation.':w==='Rainy'?'Skip the next irrigation if more than 20 mm rain is forecast.':'Check soil moisture before every irrigation.',sg==='Flowering'?'Do not let the crop face water stress at flowering. It cuts yield the most.':'Mulch around plants to save up to 25% water.'];
+  out(big('Water requirement',day.toLocaleString('en-IN')+' L/acre/day',`Evapotranspiration ${mm.toFixed(1)} mm/day`)+`<div class="box" style="display:block">${kv('Irrigate every',iv+(iv>1?' days':' day'))}${kv('Water per irrigation',(day*iv).toLocaleString('en-IN')+' L/acre')}${kv('Weekly total',(day*7).toLocaleString('en-IN')+' L/acre','t')}<ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul><div class="mut" style="margin-top:8px">Estimate from crop coefficient and weather. Adjust with your field moisture.</div></div>`)}},
+{k:'prc',id:'HS21',ic:'trending-up',t:['AI Crop Price Prediction','AI फसल भाव अनुमान'],d:['30-day price forecast, demand score and the best time to sell.','30 दिन का भाव अनुमान और बेचने का सही समय।'],
+ h:a=>sel('p-c','Crop',TK.map(x=>x.n),a||0),
+ run(){const i=TK.findIndex(x=>x.n===$('p-c').value),t=TK[i],dr=((i*7)%11-5)/100,pts=[];for(let d=0;d<=30;d++)pts.push(t.p*(1+dr*d/30+.06*Math.sin(d/30*6.28*(1+i%2)+i)));
+  const mx=Math.max(...pts),mn=Math.min(...pts),pk=pts.indexOf(mx),X=d=>10+d/30*380,Y=v=>112-(v-mn)/(mx-mn||1)*92,ln=pts.map((v,d)=>(d?'L':'M')+X(d).toFixed(1)+' '+Y(v).toFixed(1)).join(''),gain=(mx/t.p-1)*100,dem=50+(i*13)%45;
+  out(`<div class="box" style="display:block"><div class="lbl">30-day forecast for ${t.n}, ₹/kg</div><svg viewBox="0 0 400 140" style="width:100%"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".45"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><path d="${ln}L390 122L10 122Z" fill="url(#pg)"/><path d="${ln}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/><circle cx="${X(pk)}" cy="${Y(mx)}" r="6" fill="var(--amb)"/><text x="10" y="136" font-size="10" fill="var(--mut)">Today</text><text x="390" y="136" font-size="10" text-anchor="end" fill="var(--mut)">Day 30</text></svg></div>
+  <div class="three"><div class="box" style="display:block"><div class="lbl">Today</div><b class="d">₹${t.p}</b></div><div class="box" style="display:block"><div class="lbl">Peak, day ${pk}</div><b class="d" style="color:var(--amb)">₹${mx.toFixed(1)}</b></div><div class="box" style="display:block"><div class="lbl">Demand score</div><b class="d">${dem}/100</b><div class="sbar" style="margin-top:6px"><i style="width:${dem}%;background:#10b981"></i></div></div></div>
+  ${big('Best time to sell',gain>=3&&pk>0?'In ~'+pk+' days':'Sell now',gain>=3&&pk>0?`Expected ₹${mx.toFixed(1)}/kg, up ${gain.toFixed(1)}% from today.`:'No meaningful rise expected in the next 30 days.')}<div class="mut">Simulated forecast model for demo. Real mandi data can be connected later.</div>`)}},
+{k:'mkt',id:'HS22',ic:'store',t:['Farmer-to-Market Direct','किसान से सीधा बाज़ार'],d:['Direct marketplace with logistics quotes and an escrow split ledger.','सीधा बाज़ार, ढुलाई भाव और एस्क्रो बँटवारा।'],
+ h:()=>`<div class="three"><div class="box" style="display:block"><div class="lbl">Live lots</div><b class="d" style="font-size:24px">${L.length}</b></div><div class="box" style="display:block"><div class="lbl">Settlements</div><b class="d" style="font-size:24px">${G.length}</b></div><div class="box" style="display:block"><div class="lbl">Saved vs mandi</div><b class="d" style="font-size:24px;color:var(--amb)">${inr(G.reduce((a,t)=>a+t.savedVsMandi,0))}</b></div></div><div class="box" style="display:block"><div class="row"><span>1. List lot</span><b>Farmer Portal</b></div><div class="row"><span>2. Discover and order</span><b>Marketplace</b></div><div class="row"><span>3. Logistics quote and route</span><b>Order window</b></div><div class="row t"><span>4. Escrow split and tracking</span><b>Ledger</b></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="closeTool();go('marketplace')">Open marketplace</button><button class="btn ghost" onclick="closeTool();go('farmer')">List a harvest</button><button class="btn ghost" onclick="closeTool();go('ledger')">View ledger</button></div>`},
+{k:'fer',id:'HS23',ic:'flask-conical',t:['Smart Fertilizer Recommendation','स्मार्ट खाद सलाह'],d:['Enter soil test NPK and get exact fertilizer dosage per acre.','मिट्टी जाँच के NPK से प्रति एकड़ सही खाद मात्रा।'],
+ h:()=>`<div class="two">${sel('f2-c','Crop',['Wheat','Rice','Maize','Tomato','Sugarcane','Potato'])}${sel('f2-r','Region',['Bihar and East UP','Punjab and Haryana','Maharashtra','South India'])}</div><div class="three">${num('f2-n','Nitrogen (kg/ha)',250)}${num('f2-p','Phosphorus (kg/ha)',12)}${num('f2-k','Potash (kg/ha)',150)}</div>`,
+ run(){const c=$('f2-c').value,r=$('f2-r').value,Rq={Wheat:[48.6,24.3,16.2],Rice:[48.6,24.3,16.2],Maize:[60.7,30.4,20.2],Tomato:[60.7,40.5,40.5],Sugarcane:[101,34,46.5],Potato:[73,36,40.5]}[c],lv=(v,a,b)=>v<a?['Low',1.25]:v<=b?['Medium',1]:['High',.75],A=lv(+$('f2-n').value,280,560),B=lv(+$('f2-p').value,10,25),C=lv(+$('f2-k').value,110,280);
+  const N=Rq[0]*A[1],P=Rq[1]*B[1],K=Rq[2]*C[1],dap=P/.46,mop=K/.6,ur=Math.max(0,(N-dap*.18)/.46),rt={'Bihar and East UP':'Add zinc sulphate 10 kg/acre once in 3 years if zinc is deficient.','Punjab and Haryana':'Split nitrogen into 3 doses to cut losses in light irrigation cycles.','Maharashtra':'Add 2 tonnes of compost per acre in black soil to lift nutrient uptake.','South India':'Check soil pH. Apply lime if below 5.5 before fertilizer.'}[r];
+  out(`<div class="box" style="display:block"><div class="leg" style="margin:0 0 10px"><span style="--c:#10b981">N: ${A[0]}</span><span style="--c:#f59e0b">P: ${B[0]}</span><span style="--c:#0f766e">K: ${C[0]}</span></div>${kv('Urea (46% N)',ur.toFixed(0)+' kg/acre')}${kv('DAP (18-46-0)',dap.toFixed(0)+' kg/acre')}${kv('MOP (60% K₂O)',mop.toFixed(0)+' kg/acre')}${kv('Target N-P₂O₅-K₂O',N.toFixed(0)+'-'+P.toFixed(0)+'-'+K.toFixed(0)+' kg/acre','t')}</div>
+  <div class="box" style="display:block"><b class="d">Application schedule</b><ul class="tips"><li>At sowing: all DAP, all MOP and ${(ur/3).toFixed(0)} kg urea.</li><li>25 to 30 days: ${(ur/3).toFixed(0)} kg urea as top-dress.</li><li>45 to 50 days: ${(ur/3).toFixed(0)} kg urea as top-dress.</li><li>${rt}</li></ul><div class="mut" style="margin-top:8px">Based on standard ICAR-style crop doses scaled by soil rating. Confirm with your local soil health card.</div></div>`)}},
+{k:'wst',id:'HS24',ic:'recycle',t:['Agri Waste-to-Wealth','कृषि कचरे से कमाई'],d:['List crop residue and match it with bio-energy, compost and industrial buyers.','पराली व फसल अवशेष के लिए खरीदार चुनें।'],
+ h:()=>`<div class="three">${sel('w-t','Waste type',['Paddy straw','Wheat straw','Rice husk','Cotton stalk','Vegetable waste'])}${num('w-q','Quantity (tonnes)',10)}${sel('w-o','Village near',['Muzaffarpur','Patna','Bhagalpur','Nashik','Nagpur','Indore'])}</div>`,
+ run(){const t=$('w-t').value,q=+$('w-q').value,o=$('w-o').value,oh=o.length%7*4,mu={'Paddy straw':1,'Wheat straw':1.1,'Rice husk':1.5,'Cotton stalk':1,'Vegetable waste':.6}[t];
+  wm=BY.filter(b=>b[1].includes(t)).map(b=>{const km=b[3]+oh,net=Math.max(0,b[2]*mu-km*6);return{n:b[0],km,r:Math.round(b[2]*mu),inc:Math.round(net*q)}}).sort((a,b)=>b.inc-a.inc).slice(0,3);
+  const co=/straw|stalk/.test(t)?(q*1.46).toFixed(1):0;
+  out(big('Potential income',inr(wm[0]?wm[0].inc:0),co?`Avoids about ${co} t CO₂ versus burning in the field.`:'Turns waste into income.')+wm.map((m,i)=>`<div class="box"><div><b>${m.n}</b><div class="mut">${m.km} km · ₹${m.r}/tonne · transport deducted</div></div><div style="text-align:right"><b class="d" style="color:var(--acc)">${inr(m.inc)}</b><br><button class="btn sm" style="margin-top:6px" onclick="confirmW(${i})">Confirm pickup</button></div></div>`).join('')+(W.length?`<div class="box" style="display:block"><b class="d">Your pickups</b>${W.slice(0,4).map(x=>kv(`${x.q} t ${x.t} to ${x.b}`,inr(x.inc))).join('')}</div>`:''))}}];
+function renderMods(){const h=lang==='hi'?1:0;$('mods').innerHTML=MODS.map((m,n)=>`<article class="card glass lift" style="animation-delay:${n*60}ms"><div style="display:flex;justify-content:space-between"><div class="ic" style="width:50px;height:50px;color:var(--acc)"><i data-lucide="${m.ic}"></i></div><span class="badge amb">${m.id}</span></div><div><h3 style="font-size:20px;line-height:1.25">${m.t[h]}</h3><div class="mut" style="margin-top:6px;line-height:1.5">${m.d[h]}</div></div><button class="btn" onclick="openTool('${m.k}')">${tr('View details','विवरण देखें')}</button></article>`).join('');icons()}
+function openTool(k,a){const m=MODS.find(x=>x.k===k),h=lang==='hi'?1:0;cur=m;$('tm-ic').innerHTML=`<i data-lucide="${m.ic}"></i>`;$('tm-t').textContent=m.t[h];$('tm-s').textContent=m.id+' · '+m.d[h];$('tm-b').innerHTML=m.h(a)+'<div id="tm-r" style="display:grid;gap:14px"></div>';$('tm').classList.add('on');document.body.style.overflow='hidden';icons();runTool()}
+function runTool(){cur&&cur.run&&cur.run()}
+function closeTool(){$('tm').classList.remove('on');document.body.style.overflow='';cur=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTool()});
+renderMods();
+restoreAuthSession();
+load();renderGrades();renderAll();icons();renderTk();tick(true);applyLang();requestAnimationFrame(movePill);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(movePill);
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== Kisan Saathi — payment-state flow (loads AFTER app.js, replaces the old pay()) =====
+   Order states: PENDING -> PAID | FAILED | CANCELLED | EXPIRED
+   Stock is reduced and the Ledger is written ONLY inside finalizeOrder(), once, after PAID.
+   MODES:
+   - 'demo' : no real verification. The "Simulate payment" button exists only here and every
+              record is tagged DEMO. It is NOT proof of payment.
+   - 'real' : the page polls YOUR backend (verifyEndpoint) which must confirm payment
+              server-side (gateway webhook). Secret keys must never be put in this file.   */
+const PAYMENT_CONFIG={
+  mode:'demo',                 // 'demo' | 'real'
+  upiId:'kisansaathi.escrow@upi', // PLACEHOLDER handle from the project brief. Replace with YOUR real merchant UPI ID.
+  payeeName:'Kisan Saathi',
+  verifyEndpoint:'',           // real mode: GET <endpoint>?ref=ORDER_REF -> {"status":"PAID|FAILED|PENDING"}
+  expiryMinutes:10
+};
+const KO='kisansaathi_orders_v1';
+let ORD=(function(){try{const a=JSON.parse(localStorage.getItem(KO)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}})();
+let activeOrder=null,payTimer=null;
+const saveOrders=()=>{try{localStorage.setItem(KO,JSON.stringify(ORD))}catch(e){toast('Could not save order data (storage error).')}};
+const newRef=()=>'ORD-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+
+function pay(){
+  if(!item||!Q)return;
+  if(activeOrder&&activeOrder.status==='PENDING'){toast('An order is already awaiting payment.');return}
+  const live=L.find(x=>x.id===item.id);
+  if(!live||live.stock<=0){toast('Out of stock.');return}
+  if(!Number.isFinite(Q.qty)||Q.qty<=0||live.stock<Q.qty){toast('Only '+(live?live.stock:0)+' kg available. Reduce the quantity.');return}
+  activeOrder={ref:newRef(),itemId:item.id,crop:item.crop,farmer:item.farmer,route:`${item.origin} → ${Q.dest} (${Q.km} km)`,
+    qty:Q.qty,farmerPayout:Q.fp,logisticsCost:Q.lg,platformFee:Q.pf,totalPaid:Q.tot,savedVsMandi:Q.saved,
+    status:'PENDING',mode:PAYMENT_CONFIG.mode,createdAt:Date.now(),expiresAt:Date.now()+PAYMENT_CONFIG.expiryMinutes*60000};
+  ORD.unshift(activeOrder);saveOrders();showPayWindow();
+}
+function upiLink(o){const c=PAYMENT_CONFIG;return 'upi://pay?pa='+encodeURIComponent(c.upiId)+'&pn='+encodeURIComponent(c.payeeName)+'&am='+o.totalPaid.toFixed(2)+'&cu=INR&tn='+encodeURIComponent(o.ref)+'&tr='+encodeURIComponent(o.ref)}
+function showPayWindow(){
+  const o=activeOrder,c=PAYMENT_CONFIG,okUpi=/^[\w.\-]{2,}@[A-Za-z]{2,}$/.test(c.upiId);
+  let w=document.getElementById('pay-win');if(w)w.remove();
+  w=document.createElement('div');w.id='pay-win';
+  w.style.cssText='position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)';
+  w.innerHTML=`<div class="glass" role="dialog" aria-modal="true" aria-label="UPI payment" style="max-width:390px;width:100%;padding:22px;display:grid;gap:10px;text-align:center;max-height:94vh;overflow:auto">
+   <h3 style="font-size:20px">${tr('UPI / QR Payment','UPI / QR भुगतान')}</h3>
+   <div class="mut" style="font-size:12px">${tr('Order','ऑर्डर')}: <b>${esc(o.ref)}</b> · UPI: <b>${esc(c.upiId||'—')}</b></div>
+   <div class="d" style="font-size:30px;font-weight:700">${inr(o.totalPaid)}</div>
+   <div class="ks-qrbox"><div id="pw-qr" style="display:grid;place-items:center;min-width:180px;min-height:180px;color:#052e22;font-size:12px"></div><i class="ks-laser"></i></div>
+   <div id="pw-note" class="mut" style="font-size:12px;line-height:1.5"></div>
+   <div style="text-align:left"><label class="lbl" for="pw-utr">${tr('UPI Transaction ID (optional, 12 digits)','UPI ट्रांज़ैक्शन ID (वैकल्पिक, 12 अंक)')}</label><input class="inp" id="pw-utr" inputmode="numeric" maxlength="12" autocomplete="off"><div id="pw-err" role="alert" style="color:#dc2626;font-size:12px;font-weight:700;margin-top:4px"></div></div>
+   <div>${tr('Status','स्थिति')}: <b id="pw-st">PENDING</b> · <span id="pw-t"></span></div>
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="pw-ver">${c.mode==='demo'?tr('Verify & Complete Scan Payment (DEMO)','स्कैन भुगतान सत्यापित करें (डेमो)'):tr('Check payment status','भुगतान स्थिति जाँचें')}</button>
+    <button class="btn ghost sm" id="pw-cancel">${tr('Cancel order','ऑर्डर रद्द करें')}</button></div></div>`;
+  document.body.appendChild(w);
+  const qr=w.querySelector('#pw-qr'),note=w.querySelector('#pw-note');
+  if(okUpi&&window.QRCode){new QRCode(qr,{text:upiLink(o),width:180,height:180})}
+  else qr.textContent=okUpi?tr('QR library failed to load (check internet).','QR लाइब्रेरी लोड नहीं हुई (इंटरनेट जाँचें)।'):tr('No UPI ID configured','UPI ID सेट नहीं है');
+  note.textContent=c.mode==='demo'
+    ?tr('DEMO MODE: no bank is contacted and nothing is verified. The UPI handle is a placeholder, so do not pay real money to it. Real verification needs a backend/payment gateway.','डेमो मोड: कोई बैंक नहीं जुड़ा और कुछ सत्यापित नहीं होता। UPI हैंडल नमूना है, असली पैसे न भेजें। असली सत्यापन के लिए बैकएंड/पेमेंट गेटवे चाहिए।')
+    :(c.verifyEndpoint?tr('Pay using any UPI app. This page updates when the server confirms payment.','किसी भी UPI ऐप से भुगतान करें। सर्वर पुष्टि करे तो पेज अपडेट होगा।'):tr('Real mode needs verifyEndpoint (your backend). Payment cannot be verified.','रियल मोड में verifyEndpoint (आपका बैकएंड) चाहिए। भुगतान सत्यापित नहीं हो सकता।'));
+  w.querySelector('#pw-cancel').onclick=()=>endOrder('CANCELLED',tr('Order cancelled. No stock was reduced.','ऑर्डर रद्द। स्टॉक नहीं घटा।'));
+  w.querySelector('#pw-ver').onclick=async function(){
+    const btn=this,e=w.querySelector('#pw-err'),u=w.querySelector('#pw-utr').value.trim();e.textContent='';
+    if(u&&!/^\d{12}$/.test(u)){e.textContent=tr('Transaction ID must be exactly 12 digits.','ट्रांज़ैक्शन ID ठीक 12 अंकों की होनी चाहिए।');return}
+    o.utr=u;btn.disabled=true;
+    btn.innerHTML='<span class="ks-spin"></span> '+(PAYMENT_CONFIG.mode==='demo'?tr('Simulating verification (DEMO, no bank contacted)...','सत्यापन का अनुकरण (डेमो, बैंक से संपर्क नहीं)...'):tr('Checking with server...','सर्वर से जाँच...'));
+    if(PAYMENT_CONFIG.mode==='demo'){setTimeout(()=>{if(activeOrder===o)finalizeOrder(o,true)},1800);return}
+    await tickPay(true);if(activeOrder===o){btn.disabled=false;btn.textContent=tr('Check payment status','भुगतान स्थिति जाँचें');e.textContent=tr('Not confirmed yet.','अभी पुष्टि नहीं हुई।')}
+  };
+  clearInterval(payTimer);payTimer=setInterval(tickPay,1000);
+}
+function showSuccess(t,o,demo){
+  const w=document.getElementById('pay-win');if(!w)return;
+  const rows=[[tr('Crop','फसल'),esc(t.crop)+' ('+t.qty+' kg)'],[tr('Farmer payout','किसान भुगतान'),inr(t.farmerPayout)],[tr('Logistics','ढुलाई'),inr(t.logisticsCost)],[tr('Platform fee (1.5%)','प्लेटफॉर्म शुल्क (1.5%)'),inr(t.platformFee)],[tr('Total','कुल'),inr(t.totalPaid)]];
+  w.firstElementChild.innerHTML=`<svg class="ks-check" viewBox="0 0 52 52" width="72" height="72" style="margin:auto"><circle cx="26" cy="26" r="24" fill="none" stroke="#10b981" stroke-width="3"/><path d="M14 27l8 8 16-17" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3 style="font-size:22px">${tr('Payment Successful','भुगतान सफल')}${demo?' (DEMO)':''}</h3>
+   <div class="mut" style="font-size:12px">${new Date().toLocaleString('en-IN')}<br>${tr('Txn','ट्रांज़ैक्शन')}: #${esc(t.txnId)} · ${tr('Order','ऑर्डर')}: ${esc(o.ref)}${o.utr?'<br>UTR (note only): '+esc(o.utr):''}</div>
+   <div class="box" style="display:block;text-align:left">${rows.map((r,i)=>`<div class="row ${i===4?'t':''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+   ${demo?`<div class="badge amb" style="display:block;white-space:normal;padding:8px;border-radius:12px">${tr('DEMO payment: not verified by any bank or gateway.','डेमो भुगतान: किसी बैंक/गेटवे से सत्यापित नहीं।')}</div>`:''}
+   <button class="btn" id="pw-done">${tr('Done','पूरा हुआ')}</button>`;
+  w.querySelector('#pw-done').onclick=()=>{w.remove();closeModal()};
+}
+async function tickPay(force){
+  const o=activeOrder;if(!o||o.status!=='PENDING'){clearInterval(payTimer);return}
+  const left=o.expiresAt-Date.now(),t=document.getElementById('pw-t');
+  if(left<=0){endOrder('EXPIRED','Payment window expired. Please place the order again.');return}
+  if(t)t.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0')+' left';
+  if(PAYMENT_CONFIG.mode==='real'&&PAYMENT_CONFIG.verifyEndpoint&&(force===true||Math.floor(left/1000)%4===0)){
+    try{const r=await fetch(PAYMENT_CONFIG.verifyEndpoint+'?ref='+encodeURIComponent(o.ref));if(!r.ok)throw 0;const j=await r.json();
+      if(j.status==='PAID')finalizeOrder(o,false);else if(j.status==='FAILED')endOrder('FAILED','Payment failed. No stock was reduced.')}
+    catch(e){const n=document.getElementById('pw-note');if(n)n.textContent='Cannot reach verification server. Will keep retrying until the order expires.'}}
+}
+function endOrder(status,msg){
+  const o=activeOrder;if(!o||o.status!=='PENDING')return;
+  o.status=status;saveOrders();clearInterval(payTimer);activeOrder=null;
+  const w=document.getElementById('pay-win');if(w)w.remove();toast(msg);
+}
+/* The ONLY place where stock is reduced and the ledger is written. Idempotent. */
+function finalizeOrder(o,isDemo){
+  if(o.status==='PAID'||G.some(x=>x.orderId===o.ref))return;            // duplicate guard
+  if(o.status!=='PENDING'){return}
+  const live=L.find(x=>x.id===o.itemId);
+  if(!live||live.stock<o.qty){endOrder('FAILED','Stock changed before payment was confirmed. Order failed.');return}
+  o.status='PAID';o.verified=!isDemo;o.paidAt=Date.now();
+  const t={txnId:'KS-'+Math.floor(100000+Math.random()*900000),orderId:o.ref,timestamp:'Today, '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+    crop:o.crop,farmer:o.farmer,route:o.route,qty:o.qty,farmerPayout:o.farmerPayout,logisticsCost:o.logisticsCost,platformFee:o.platformFee,
+    totalPaid:o.totalPaid,savedVsMandi:o.savedVsMandi,stage:0,paymentStatus:'PAID',paymentMode:isDemo?'DEMO (unverified)':'VERIFIED'};
+  G.unshift(t);live.stock-=o.qty;save();saveOrders();clearInterval(payTimer);activeOrder=null;renderAll();
+  showSuccess(t,o,isDemo);
+  $('r-id').textContent='Transaction ID: #'+t.txnId+' · Order '+o.ref+(isDemo?' · DEMO payment':'');
+  $('r-box').innerHTML=[['Crop',esc(t.crop)+' ('+t.qty+' kg)'],['Farmer paid',inr(t.farmerPayout)],['Logistics fleet',inr(t.logisticsCost)],['Platform fee',inr(t.platformFee)],['Total paid',inr(t.totalPaid)]].map((r,i)=>`<div class="row ${i===4?'t':''}"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('m-body').style.display='none';$('m-done').style.display='block';icons();
+}
+/* Orders left PENDING from a previous session are expired on load. */
+ORD.forEach(o=>{if(o.status==='PENDING')o.status='EXPIRED'});saveOrders();
+
+</script>
+<script>
+/* ===== Kisan Saathi — Toolkit fixes (loads AFTER app.js and payment.js) =====
+   Adds: honest DEMO/estimate labels, input validation, file validation, duplicate-pickup guard.
+   Original MODS / leaf() / confirmW() are wrapped, not rewritten.
+   INTEGRATION POINTS (not connected, left empty on purpose — no invented APIs):
+     TOOLKIT_CONFIG.diseaseApiUrl : real disease-model endpoint
+     TOOLKIT_CONFIG.priceApiUrl   : real mandi-price API                                   */
+const TOOLKIT_CONFIG={diseaseApiUrl:'',priceApiUrl:'',maxImageMB:8};
+(function(){
+  const banner=(txt,warn)=>`<div class="badge ${warn?'amb':'grn'}" style="display:block;white-space:normal;line-height:1.45;padding:8px 10px;border-radius:12px">${txt}</div>`;
+  const err=m=>out(`<div class="box" role="alert" style="display:block;border-color:#dc2626"><b style="color:#dc2626">${m}</b></div>`);
+  const mod=k=>MODS.find(x=>x.k===k);
+  const wrap=(k,pre,post)=>{const m=mod(k),o=m.run;m.run=function(){if(pre&&pre()===false)return;o.call(m);const r=$('tm-r');if(r&&post)r.insertAdjacentHTML('afterbegin',post())}};
+
+  // Irrigation: area + rainfall inputs, validation, ETc - effective rainfall
+  (function(){const m=mod('irr'),oh=m.h;
+    m.h=()=>oh()+`<div class="two">${num('i-ar',tr('Field area (acres, 0.1-500)','खेत का क्षेत्र (एकड़, 0.1-500)'),1)}${num('i-rn',tr('Forecast rainfall, next 7 days (mm, 0-300)','अगले 7 दिनों की वर्षा (mm, 0-300)'),0)}</div>`;
+    m.run=function(){
+      const rA=$('i-ar').value.trim(),rR=$('i-rn').value.trim(),A=Number(rA),R=Number(rR),e=[];
+      if(rA===''||!Number.isFinite(A)||A<0.1||A>500)e.push(tr('Field area must be between 0.1 and 500 acres.','खेत का क्षेत्र 0.1 से 500 एकड़ के बीच होना चाहिए।'));
+      if(rR===''||!Number.isFinite(R)||R<0||R>300)e.push(tr('Rainfall must be between 0 and 300 mm.','वर्षा 0 से 300 mm के बीच होनी चाहिए।'));
+      if(e.length){err(e.join('<br>'));return}
+      const so=$('i-so').value,cr=$('i-cr').value,sg=$('i-sg').value,w=$('i-w').value,
+        et={'Hot & dry':6.5,Normal:4.5,Humid:3.5,Rainy:1}[w],kc={Sowing:.45,Vegetative:.85,Flowering:1.15,Maturity:.7}[sg],
+        cf={Rice:1.3,Wheat:.9,Maize:1,Tomato:1.05,Sugarcane:1.2,Potato:.95}[cr],sf={Sandy:1.2,Loam:1,Clay:.85}[so];
+      const etc=et*kc*cf*sf,eff=R*0.75/7,net=Math.max(0,etc-eff),lpa=Math.round(net*4047),tot=Math.round(lpa*A);   // 1 mm over 1 acre = 4047 L; 75% of rain assumed effective
+      const iv=Math.max(1,{Sandy:2,Loam:4,Clay:6}[so]-(w==='Hot & dry'?1:0)+(w==='Rainy'?2:0)+(eff>=etc?3:0));
+      const tips=[{Sandy:tr('Sandy soil drains fast: irrigate in short, frequent cycles and add compost.','रेतीली मिट्टी में पानी जल्दी निकलता है: छोटी, बार-बार सिंचाई करें और कम्पोस्ट डालें।'),Loam:tr('Irrigate when the top 5 cm of soil feels dry.','ऊपरी 5 सेमी मिट्टी सूखी लगे तब सिंचाई करें।'),Clay:tr('Clay holds water: irrigate slowly and avoid waterlogging.','चिकनी मिट्टी पानी रोकती है: धीरे सिंचाई करें, जलभराव न होने दें।')}[so],
+        tr('Irrigate early morning or evening and mulch to save water.','सुबह जल्दी या शाम को सिंचाई करें और मल्चिंग से पानी बचाएँ।')];
+      out(banner(tr('ESTIMATE: typical crop-water values, no live weather or soil-sensor data.','अनुमान: सामान्य फसल-पानी मान, लाइव मौसम/सेंसर डेटा नहीं।'),0)
+        +big(tr('Water requirement','पानी की ज़रूरत'),lpa.toLocaleString('en-IN')+' L/acre/day',`ETc ${etc.toFixed(1)} mm − rain ${eff.toFixed(1)} mm/day`)
+        +`<div class="box" style="display:block">${kv(tr('Total field water','पूरे खेत का पानी'),tot.toLocaleString('en-IN')+' L/day','t')}${kv(tr('Irrigate every','सिंचाई अंतराल'),iv+tr(iv>1?' days':' day',' दिन'))}${kv(tr('Per irrigation','प्रति सिंचाई'),(lpa*iv).toLocaleString('en-IN')+' L/acre')}<ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`);
+    };})();
+
+  // Price: demo data label
+  wrap('prc',null,()=>banner(tr('DEMO DATA: illustrative forecast, not live mandi prices and not a guaranteed future price. Connect a real mandi API via TOOLKIT_CONFIG.priceApiUrl.','डेमो डेटा: यह सिर्फ उदाहरण अनुमान है, लाइव मंडी भाव या गारंटी नहीं।'),1));
+
+  // Fertilizer: validate NPK (kg/ha) before calculating
+  wrap('fer',()=>{
+    const lim={'f2-n':['Nitrogen',1500],'f2-p':['Phosphorus',500],'f2-k':['Potash',1500]};
+    for(const id in lim){const raw=$(id).value.trim(),v=Number(raw);
+      if(raw===''||!Number.isFinite(v)||v<0){err(tr(lim[id][0]+' must be a number, 0 or more (kg/ha).',lim[id][0]+' 0 या उससे अधिक संख्या (kg/ha) होनी चाहिए।'));return false}
+      if(v>lim[id][1]){err(tr(lim[id][0]+' value '+v+' kg/ha looks unrealistic (max '+lim[id][1]+'). Check your soil health card.',lim[id][0]+' '+v+' kg/ha अवास्तविक लगता है (अधिकतम '+lim[id][1]+')।'));return false}}
+  },()=>banner(tr('GENERAL ESTIMATE, not a lab soil-test result. Inputs in kg/ha, doses shown in kg/acre. Confirm with your local agriculture expert or soil health card.','सामान्य अनुमान, प्रयोगशाला रिपोर्ट नहीं। इनपुट kg/ha, खुराक kg/acre। स्थानीय कृषि विशेषज्ञ से पुष्टि करें।'),1));
+
+  // Waste: never silently turn an invalid quantity into 1 tonne
+  wrap('wst',()=>{
+    const raw=$('w-q').value.trim(),q=Number(raw);
+    if(raw===''||!Number.isFinite(q)||q<0.5||q>500){wm=[];err(tr('Quantity must be between 0.5 and 500 tonnes.','मात्रा 0.5 से 500 टन के बीच होनी चाहिए।'));return false}
+  },()=>banner(tr('DEMO ESTIMATES: buyer names, rates and distances are sample data, not real offers.','डेमो अनुमान: खरीदार, रेट और दूरी नमूना डेटा हैं, असली ऑफर नहीं।'),1));
+
+  // Pickup: block accidental double-click duplicates
+  const oc=confirmW;
+  confirmW=function(i){
+    const m=wm[i];if(!m){toast(tr('Run the search again first.','पहले दोबारा खोजें।'));return}
+    const d=new Date().toLocaleDateString('en-IN'),t=$('w-t').value,q=+$('w-q').value;
+    if(W.some(x=>x.t===t&&x.q===q&&x.b===m.n&&x.d===d)){toast(tr('This pickup is already requested.','यह पिकअप पहले ही दर्ज है।'));return}
+    oc(i);
+  };
+
+  // Disease: validate file, show DEMO label + remove button
+  const ol=leaf;
+  const reset=()=>{const b=$('lf'),r=$('tm-r');if(b){b.style.backgroundImage='';b.textContent=tr('Add a leaf photo to scan','स्कैन के लिए पत्ती की फोटो जोड़ें')}if(r)r.innerHTML=''};
+  window.leafReset=reset;
+  // Crude colour heuristic: needs enough green-dominant pixels and some variation. NOT real AI.
+  const looksLikeLeaf=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('corrupt'))};
+    im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data;
+      let g=0,sum=0,sq=0,n=d.length/4;for(let i=0;i<d.length;i+=4){const r=d[i],gg=d[i+1],b=d[i+2];if(gg>50&&gg>=r*1.05&&gg>=b*1.1)g++;const l=(r+gg+b)/3;sum+=l;sq+=l*l}
+      const sd=Math.sqrt(Math.max(0,sq/n-(sum/n)**2));URL.revokeObjectURL(u);res(g/n>=0.12&&sd>6)}catch(e){rej(e)}}
+    im.src=u});
+  const legacyScan=(f,run)=>looksLikeLeaf(f).then(ok=>{if(!ok){err(tr('Invalid image: No crop leaf detected. Please upload a clear photo of a plant leaf.','अमान्य फोटो: फसल की पत्ती नहीं मिली। कृपया पौधे की पत्ती की साफ़ फोटो डालें।'));return}run(f)}).catch(()=>err(tr('Corrupted or unreadable image. Please upload another photo.','फोटो खराब या पढ़ने योग्य नहीं है। दूसरी फोटो डालें।')));
+
+  // ===== REAL leaf scan: sends the photo to Claude vision via the published page's `sample` capability =====
+  // Works only on the published Claude link (viewer consent, uses the viewer's own Claude usage).
+  async function getSample(){try{if(!window.claude||!window.claude.use)return null;const sm=await window.claude.use('sample');if(!sm)return null;const l=await sm.limits();return l&&l.images?sm:null}catch(e){return null}}
+  const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+    im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('corrupt'))};
+    im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);const pv=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,preview:pv}):rej(new Error('blob')),'image/jpeg',.88)};im.src=u});
+  const list=a=>Array.isArray(a)&&a.length?'<ul class="tips">'+a.map(x=>'<li>'+esc(String(x))+'</li>').join('')+'</ul>':'<div class="mut">—</div>';
+  async function realScan(f,sm){
+    const hi=lang==='hi',lb=$('lf');
+    try{
+      const sh=await shrink(f);if(lb){lb.style.backgroundImage='url('+sh.preview+')';lb.textContent=''}
+      out(`<div class="box" style="display:block;text-align:center"><span class="ks-spin" style="border-color:rgba(5,150,105,.3);border-top-color:#059669"></span> ${tr('Scanning your leaf photo with AI vision...','AI विज़न से आपकी पत्ती की फोटो स्कैन हो रही है...')}</div>`);
+      if(lb)lb.classList.add('scan');
+      const prompt=`You are an agronomy assistant. Look at the ONE photo a farmer uploaded and analyse what is actually visible. Do not guess beyond the image; if unsure use "unclear" and low confidence.
+Return ONLY a JSON object with these keys:
+is_plant_leaf (boolean: true only if a plant leaf or crop plant part is clearly visible), reject_reason (string, why not, else ""),
+plant_guess {name (string), confidence ("low"|"medium"|"high")},
+leaf_features {color, shape, margin, venation, surface, size_note} (short strings describing what you see),
+condition ("healthy"|"disease"|"pest_damage"|"nutrient_deficiency"|"environmental_stress"|"unclear"),
+problem_name (string, "" if healthy), confidence ("low"|"medium"|"high"),
+visible_symptoms (array of strings), likely_causes (array of strings),
+safe_advice (array of strings: cultural/organic steps first; mention chemicals only generally as "label-approved product after confirming with local KVK", never give hazardous pesticide doses),
+prevention (array of strings), image_quality_note (string).
+Write all string values in ${hi?'Hindi (Devanagari)':'English'}; keep enum values in English.`;
+      const r=await sm.json(prompt,{images:[sh.blob],modelTier:'default'});
+      if(lb)lb.classList.remove('scan');
+      if(!r||typeof r!=='object')throw {code:'bad_json'};
+      if(!r.is_plant_leaf){err(tr('Invalid image: No crop leaf detected. Please upload a clear photo of a plant leaf.','अमान्य फोटो: फसल की पत्ती नहीं मिली। कृपया पौधे की पत्ती की साफ़ फोटो डालें।')+(r.reject_reason?'<br><span style="font-weight:500">'+esc(String(r.reject_reason))+'</span>':''));return}
+      const lf=r.leaf_features||{},pg=r.plant_guess||{},ok=r.condition==='healthy',cn={healthy:['Healthy','स्वस्थ'],disease:['Disease signs','रोग के लक्षण'],pest_damage:['Pest damage','कीट नुकसान'],nutrient_deficiency:['Nutrient deficiency','पोषक तत्वों की कमी'],environmental_stress:['Environmental stress','पर्यावरणीय तनाव'],unclear:['Unclear','अस्पष्ट']}[r.condition]||['Unclear','अस्पष्ट'],cw={low:['low','कम'],medium:['medium','मध्यम'],high:['high','अधिक']};
+      const cl=k=>(cw[k]||['—','—'])[hi?1:0];
+      out(banner(tr('REAL IMAGE SCAN by Claude AI vision of YOUR photo. It is an AI opinion from one photo, not a lab test. Confirm with your local KVK / agriculture officer before spraying anything.','आपकी फोटो का Claude AI विज़न से असली स्कैन। यह एक फोटो पर AI की राय है, लैब जाँच नहीं। छिड़काव से पहले स्थानीय KVK/कृषि अधिकारी से पुष्टि करें।'),0)
+        +`<div class="box" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b class="d" style="font-size:22px;color:${ok?'var(--acc)':'var(--amb)'}">${esc(r.problem_name||cn[hi?1:0])}</b><span class="badge ${ok?'grn':'amb'}">${cn[hi?1:0]} · ${tr('confidence','विश्वास')}: ${cl(r.confidence)}</span></div>
+         ${kv(tr('Plant / crop','पौधा / फसल'),esc(pg.name||'—')+' ('+cl(pg.confidence)+')')}
+         ${kv(tr('Leaf colour','पत्ती का रंग'),esc(lf.color||'—'))}${kv(tr('Shape','आकार'),esc(lf.shape||'—'))}${kv(tr('Margin / edge','किनारा'),esc(lf.margin||'—'))}${kv(tr('Veins','नसें'),esc(lf.venation||'—'))}${kv(tr('Surface','सतह'),esc(lf.surface||'—'))}${lf.size_note?kv(tr('Size note','आकार टिप्पणी'),esc(lf.size_note)):''}</div>
+        <div class="box" style="display:block"><b class="d">${tr('Visible symptoms','दिखने वाले लक्षण')}</b>${list(r.visible_symptoms)}<b class="d">${tr('Likely causes','संभावित कारण')}</b>${list(r.likely_causes)}</div>
+        <div class="box" style="display:block"><b class="d">${tr('Safe advice','सुरक्षित सलाह')}</b>${list(r.safe_advice)}<b class="d">${tr('Prevention','बचाव')}</b>${list(r.prevention)}${r.image_quality_note?`<div class="mut" style="margin-top:8px">${esc(r.image_quality_note)}</div>`:''}</div>
+        <button class="btn ghost sm" onclick="leafReset()">${tr('Remove photo','फोटो हटाएँ')}</button>`);
+    }catch(e){
+      if(lb)lb.classList.remove('scan');
+      const m={not_granted:['Permission to use Claude was declined, so the real scan did not run.','Claude इस्तेमाल करने की अनुमति नहीं मिली, इसलिए असली स्कैन नहीं चला।'],rate_limited:['Too many scans. Please wait a minute and try again.','बहुत स्कैन हो गए। एक मिनट बाद फिर कोशिश करें।'],bad_json:['Could not read the scan result. Please try again.','स्कैन परिणाम पढ़ा नहीं गया। फिर कोशिश करें।']}[e&&e.code]||['The scan failed. Check your connection and try again.','स्कैन विफल रहा। कनेक्शन जाँचकर फिर कोशिश करें।'];
+      err(tr(m[0],m[1]));
+    }
+  }
+  leaf=function(f){
+    if(f){
+      if(!/^image\/(jpeg|png|webp)$/.test(f.type)){err(tr('Unsupported file. Use JPG, PNG or WEBP.','फ़ाइल समर्थित नहीं। JPG, PNG या WEBP चुनें।'));return}
+      if(f.size===0||f.size>TOOLKIT_CONFIG.maxImageMB*1048576){err(tr('Image must be under '+TOOLKIT_CONFIG.maxImageMB+' MB and not empty.','फोटो '+TOOLKIT_CONFIG.maxImageMB+' MB से कम और खाली नहीं होनी चाहिए।'));return}
+      getSample().then(sm=>sm?realScan(f,sm):legacyScan(f,run));
+      return}
+    run(null);
+    function run(f){
+    ol(f);
+    setTimeout(()=>{const r=$('tm-r');if(!r||!r.children.length)return;
+      r.insertAdjacentHTML('afterbegin',banner(tr('DEMO / SIMULATED: no AI model is connected. This result is NOT based on analysing your image'+(f?'':' (sample leaf)')+'. Do not use it for treatment decisions.','डेमो/सिम्युलेटेड: कोई AI मॉडल जुड़ा नहीं है। यह परिणाम आपकी फोटो के विश्लेषण पर आधारित नहीं है।'),1)+`<button class="btn ghost sm" onclick="leafReset()">${tr('Remove photo','फोटो हटाएँ')}</button>`)},1700);
+    }
+  };
+})();
+
+</script>
+</body>
+</html>

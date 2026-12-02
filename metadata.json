@@ -1,0 +1,6 @@
+{
+  "name": "Kisan Saathi",
+  "description": "Direct farm-to-market platform with farmer sign-in and a personal Admin Portal for tracking farmer logins and credentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
